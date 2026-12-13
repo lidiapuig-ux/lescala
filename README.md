@@ -8,3 +8,5 @@ Web feta per Lidia Puig per a l'assignatura de vibe coding (Grau en Disseny, Fac
 - `img/`: façanes, seccions i interiors dels pisos.
 
 Per publicar-la: Settings → Pages → Deploy from a branch → `main` / `(root)`.
+
+Vídeo (1 min): [`video/lescala-documental.mp4`](video/lescala-documental.mp4)

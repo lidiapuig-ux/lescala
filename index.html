@@ -22,6 +22,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:14px max(3vw,16px) 10px}
 .brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .brand h1{font:400 clamp(30px,3.4vw,40px)/1.05 "Instrument Serif",serif;margin:0}
+.brand h1 a{color:inherit;text-decoration:none}.brand h1 a:hover{opacity:.7}
 .brand span{color:var(--mute);font-size:14px}
 .tools{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
@@ -33,7 +34,8 @@ header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 main{flex:1;display:flex;flex-direction:column}
 .stage{display:flex;justify-content:center;padding:4px max(3vw,16px) 0}
 .frame{position:relative;display:inline-block;line-height:0;transition:opacity .35s ease}
-.frame.out{opacity:0}
+.frame.out{opacity:1}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.24s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
 .frame img{display:block;max-width:100%;max-height:calc(100svh - 250px);min-height:200px;width:auto;height:auto}
 .hs{position:absolute;display:block;border:0;padding:0;background:none;transition:backdrop-filter .25s,box-shadow .25s,background .25s}
 .frame:hover .hs{backdrop-filter:brightness(.8) saturate(.85)}
@@ -79,19 +81,185 @@ main{flex:1;display:flex;flex-direction:column}
 .story h3{font:400 26px/1.2 "Instrument Serif",serif;margin:0 0 10px}
 .story p{margin:0 0 14px;max-width:62ch}
 .story h3.mem{margin-top:26px}.story blockquote{margin:12px 0 0;font:italic 400 clamp(22px,2vw,27px)/1.3 "Instrument Serif",serif;padding-left:18px;border-left:2px solid var(--acc)}
+.nomem{border-left:2px solid var(--line);padding-left:18px}.nomem p{color:var(--mute)}.nomem .n0{font:italic 400 clamp(22px,2vw,27px)/1.3 "Instrument Serif",serif;color:var(--mute);margin-bottom:10px}.nomem .nl{font:400 clamp(24px,2.2vw,30px)/1.2 "Instrument Serif",serif;color:var(--ink);margin:16px 0 0}
 .story cite{display:block;margin-top:10px;padding-left:20px;font:400 14px "Work Sans",sans-serif;color:var(--mute);font-style:normal}
 .nav{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px}
 .nav button{border:1px solid var(--line);background:none;border-radius:999px;padding:10px 18px;min-height:44px;font-size:14px}
 .nav button:hover{border-color:var(--ink)}
 .note{grid-column:1/-1;font-size:13px;color:var(--mute);margin:0}
+/* capítols assaig (1980–1995, 2008–2025) */
+.timeline .rng{position:absolute;top:20px;height:6px;border-radius:3px;background:#d9d4cc}
+.stop .sh{display:none}
+.info .cap{font-weight:500;color:var(--mute)}
+.frame .ph.phb{display:flex;width:min(calc(100vw - 2*max(3vw,16px)),calc((100svh - 250px)*1.776));min-height:200px;line-height:1.5}
+.ph{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:clamp(14px,2vw,22px);background:var(--card) repeating-linear-gradient(135deg,transparent 0 14px,rgba(20,19,18,.035) 14px 15px);border:1px solid var(--line);color:var(--mute);font-size:14px;line-height:1.45;aspect-ratio:var(--ar,4/3);overflow:hidden}
+.ph .k{font-size:12px;font-weight:600;color:var(--acc)}
+.ph p{margin:0;max-width:52ch;color:var(--ink)}
+.pimg{margin:0;position:relative;aspect-ratio:var(--ar,4/3);overflow:hidden;background:var(--card)}
+.pimg img{display:block;width:100%;height:100%;object-fit:cover}
+.pimg figcaption{position:absolute;left:8px;bottom:8px;font-size:12px;line-height:1.2;background:rgba(255,255,255,.9);color:var(--ink);padding:4px 8px;border-radius:3px}
+.essay{padding-bottom:8px}
+.cold{--card:#eef0f1}
+.cold .pimg img{filter:saturate(var(--sat,1))}
+.ess-open{min-height:calc(100svh - 90px);display:flex;flex-direction:column;justify-content:center;gap:14px;padding:0 max(3vw,16px);border-bottom:1px solid var(--ink)}
+.ess-open .yr{font-size:15px;color:var(--acc);font-weight:600}
+.ess-open h2{font:400 clamp(52px,8vw,120px)/.98 "Instrument Serif",serif;margin:0;max-width:12ch;text-wrap:balance}
+.ess-open .hint{color:var(--mute);font-size:14px}
+.scene{padding:clamp(56px,9vw,130px) max(3vw,16px)}
+.txt{max-width:900px}
+.txt.center{margin:0 auto;text-align:center}.txt.center .sup{margin-inline:auto}
+.stmt{font:400 clamp(36px,5vw,68px)/1.04 "Instrument Serif",serif;margin:0;text-wrap:balance}
+.sup{font-size:17px;max-width:52ch;margin:18px 0 0;color:#3b3833}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+.collage{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(10px,1.6vw,22px);margin-top:clamp(36px,5vw,64px);align-items:start}
+.collage .c0{grid-column:1/8;--ar:16/10}
+.collage .c1{grid-column:8/13;--ar:4/5;margin-top:14%}
+.collage .c2{grid-column:2/6;--ar:1/1;margin-top:-8%}
+.collage .c3{grid-column:6/12;--ar:16/9}
+/* scroll lligat */
+.scrub{position:relative}
+.stick{position:sticky;top:0;height:100svh;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:clamp(16px,2.5vw,28px);padding:clamp(16px,3vw,32px) max(3vw,16px)}
+.stagex{position:relative;overflow:hidden}
+.lay{position:absolute;inset:0}
+.lay>.ph,.lay>.pimg{position:absolute;inset:0;aspect-ratio:auto;height:100%;width:100%}
+.wipe{clip-path:inset(0 0 0 calc((1 - var(--p,0)) * 100%))}
+.wipe::before{content:"";position:absolute;top:0;bottom:0;left:0;width:2px;background:#fff;z-index:2}
+.card{position:absolute;width:min(34%,380px);z-index:3;box-shadow:0 20px 40px -18px rgba(0,0,0,.45);opacity:clamp(0,calc((var(--p,0) - .5) * 4),1);transform:translateY(calc((1 - var(--p,0)) * 80px))}
+.card .ph,.card .pimg{--ar:4/3}
+.cc{right:4%;top:6%}.cd{left:4%;bottom:6%;--ar:3/4}
+.stick .txt{max-width:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 40px}
+.stick .txt .stmt{max-width:18ch}.stick .txt .sup{margin:0}
+/* abans / després */
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:clamp(36px,5vw,64px)}
+.cmp{position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--card)}
+.cmp .aft{clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .aft .ph{background-color:#ebe7e0}
+.cmp .handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:var(--ink);pointer-events:none;z-index:2}
+.cmp .handle::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:16px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:3}
+.cmp .tag{position:absolute;top:10px;z-index:2;font-size:12px;font-weight:600;background:#fff;padding:3px 8px;border-radius:3px}
+.cmp .tag.l{left:10px}.cmp .tag.r{right:10px}
+.cmp .lay .ph{justify-content:flex-start;padding-top:44px}
+.cmp .aft .ph{align-items:flex-end;text-align:right}
+.cmp .aft .ph p{margin-left:auto}
+.cmp .aft .pimg figcaption{left:auto;right:8px}
+.cmp .ph p{max-width:44%}
+.stagex .tag{position:absolute;top:12px;left:12px;z-index:2;font-size:12px;font-weight:600;background:#fff;padding:3px 8px;border-radius:3px}
+.pair2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(12px,2vw,24px);margin-top:clamp(12px,2vw,24px);align-items:stretch}
+.pair2>.ph,.pair2>.pimg{--ar:4/3}
+/* diagrama conceptual */
+.chart{margin:0;display:flex;flex-direction:column;gap:10px}
+.cv{position:relative;flex:1;min-height:260px;border-left:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.cv svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cv .draw{position:absolute;inset:0;clip-path:inset(-20px calc((1 - var(--p,0)) * 100%) -20px 0)}
+.ln{fill:none;stroke-width:2.5;vector-effect:non-scaling-stroke}
+.ln.cost{stroke:var(--ink)}.ln.inc{stroke:var(--acc)}
+.cv .lb{opacity:clamp(0,calc((var(--p,0) - .7) * 4),1)}
+.cv .lb{position:absolute;font-size:13px;font-weight:600;white-space:nowrap;background:var(--bg);padding:0 4px}
+.chart figcaption{font-size:13px;color:var(--mute)}
+.bub{margin-top:clamp(24px,3vw,40px);height:300px}
+/* casa / allotjament */
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-top:clamp(36px,5vw,64px)}
+.split figure{margin:0}
+.split .ph,.split .pimg{--ar:16/9}
+.split figcaption{display:flex;gap:10px;align-items:baseline;padding:12px 2px;font-size:15px}
+.split figcaption b{font-weight:600}
+.split figcaption span{font:italic 400 24px/1.1 "Instrument Serif",serif}
+.split .r figcaption{color:#56606a}
+/* fitxa → anunci */
+.lst{grid-template-rows:none;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,56px)}
+.lpic{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--card)}
+.lpic .lay img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(calc(1 - var(--p,0) * .9))}
+.lpic .crop{position:absolute;inset:0;background-repeat:no-repeat;opacity:clamp(0,calc((var(--p,0) - .55) * 3),1)}
+.lcard{border-top:1px solid var(--ink);padding-top:18px;transition:background .6s}
+.lcard h3{display:grid;font:400 clamp(30px,3.2vw,46px)/1.05 "Instrument Serif",serif;margin:0 0 16px}
+.fl{display:grid}.fl>span{grid-area:1/1;transition:opacity .45s,transform .45s}
+.fl>.b{opacity:0;transform:translateY(10px)}
+.flip>.fl>.a,.flip.fl>.a{opacity:0;transform:translateY(-10px)}
+.flip>.fl>.b,.flip.fl>.b{opacity:1;transform:none}
+.lcard .row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);border-bottom:1px solid var(--line)}
+.lcard dl{margin:0;border-top:1px solid var(--line)}
+.lcard dt,.lcard dd{margin:0;padding:10px 0}
+.lcard dt{font-size:14px;color:var(--mute)}
+.lcard .b{font-weight:500}
+.lcard h3 .b{font-family:"Work Sans",sans-serif;font-weight:600;font-size:clamp(22px,2.2vw,30px);line-height:1.15}
+.lcard .note{margin-top:12px}
+/* la comunitat que s'apaga */
+.dim{grid-template-rows:none;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,56px)}
+.dimf{position:relative;line-height:0}
+.dimf img{width:100%;height:auto;display:block}
+.lit{position:absolute;background:radial-gradient(ellipse at 50% 40%,rgba(255,214,150,.42),rgba(255,214,150,.12) 75%);mix-blend-mode:screen;transition:background .8s,opacity .8s}
+.lit.off{background:rgba(12,14,18,.62);mix-blend-mode:normal}
+.lit b{position:absolute;left:6px;top:6px;font:500 12px/1.2 "Work Sans",sans-serif;color:#fff;background:rgba(20,18,16,.75);padding:3px 7px;border-radius:3px;transition:opacity .6s;white-space:nowrap}
+.lit.off b{opacity:0}
+.dots{margin:18px 0 0;font-size:14px;color:var(--mute)}
+.dots i{display:inline-block;width:11px;height:11px;border-radius:50%;background:#e2a64a;margin-right:6px;vertical-align:-1px;transition:background .6s}
+.dots i.off{background:#c9ccd0}
+/* transició al capítol següent */
+.nx{grid-template-rows:minmax(0,1fr) auto;justify-items:center;text-align:center}
+.nimg{position:relative;height:100%;aspect-ratio:1671/941;max-width:100%;transform:scale(calc(.88 + var(--p,0) * .12));filter:grayscale(calc(1 - var(--p,0))) blur(calc((1 - var(--p,0)) * 6px));opacity:calc(.35 + var(--p,0) * .65)}
+.nimg img{width:100%;height:100%;object-fit:contain;display:block}
+.nimg .ph{height:100%;aspect-ratio:auto}
+.nx .txt{flex-direction:column;align-items:center;gap:12px}
+.nx .yr{font-size:14px;color:var(--acc);font-weight:600}
+.go{margin-top:4px}
+@media(max-width:800px){
+  .collage{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .collage>*{grid-column:auto!important;margin-top:0!important;--ar:4/5}
+  .collage .c0{grid-column:1/-1!important;--ar:4/3}
+  .pairs,.pair2,.split{grid-template-columns:minmax(0,1fr)}
+  .lst,.dim{grid-template-columns:minmax(0,1fr);align-content:center}
+  .lst .lpic{aspect-ratio:16/8}
+  .card{width:46%}
+  .stick{padding-top:12px}
+}
+.stagex>.lay>.ph{justify-content:flex-start;padding-top:46px}
+@media(max-width:600px){.lst{gap:12px}.lst .lpic{aspect-ratio:auto;height:26svh}.lcard{padding-top:10px}.lcard h3{font-size:26px;margin-bottom:8px}.lcard dt,.lcard dd{padding:6px 0;font-size:13px}.lcard .row{grid-template-columns:minmax(0,7.5em) minmax(0,1fr)}.lit b{font-size:10px;padding:2px 4px}.stagex .card .ph p{font-size:12px}.stop .lg{display:none}.stop .sh{display:inline}.ess-open{min-height:70svh}.cv{min-height:200px}.bub{height:220px}.dim .txt .sup,.lst .note{display:none}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
 @media(max-width:800px){.fitxa{grid-template-columns:minmax(0,1fr)}.frame img{max-height:none}}
 @media(max-width:600px){.dec.odd span{display:none}.stop span,.dec span{font-size:12px}.brand span{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.nx .yr{font-weight:400;letter-spacing:.02em;color:var(--mute)}
+.nx .stmt{font-size:clamp(30px,3.6vw,48px);color:var(--ink);opacity:.9}
+.nx .go{border-color:var(--line);font-size:14px;padding:8px 18px;min-height:40px}
+.nx .go:hover{border-color:var(--ink);background:none;color:var(--ink)}
+/* afegits: fils, temps, so */
+.frame .hs{z-index:2}
+.fils,.chips{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;opacity:0;transition:opacity .5s}
+.frame.memon .fils,.frame.memon .chips{opacity:1}
+.frame.memon img:not(.tl-l){filter:brightness(.62) saturate(.75)}
+.fils path,.fils circle{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;transition:opacity .3s}
+.fils .l{stroke:#ffd89a;stroke-width:2.2;opacity:0}
+.fils .l.o{stroke-dasharray:2 5}
+.fils .t{stroke:#ffd89a;stroke-width:2.2;opacity:0}
+.frame.memon .fils .l,.frame.memon .fils .t,.frame.memon .chip{animation:aparix .9s ease forwards;animation-delay:calc(var(--i,0) * .18s)}
+@keyframes aparix{to{opacity:1}}
+.fils .g{stroke:#fff;stroke-width:1.2;stroke-dasharray:4 6;opacity:.55}
+.chip{position:absolute;transform:translate(-50%,-135%);background:#ffd89a;color:#2a2116;font:500 12px/1.2 "Work Sans",sans-serif;padding:3px 8px;border-radius:3px;white-space:nowrap;opacity:0;transition:opacity .3s,background .3s}
+.chip.lft{transform:translate(0,-135%)}.chip.r{transform:translate(-100%,-135%)}
+.chip.none{left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(255,255,255,.92);font-size:15px;padding:8px 14px}
+.frame.mfocus .fils .l:not(.on),.frame.mfocus .fils .t:not(.on){animation:none;opacity:.12}
+.frame.mfocus .chip:not(.on):not(.none){animation:none;opacity:.25}
+.tl-l{position:absolute;inset:0;width:100%!important;height:100%!important;max-height:none!important;min-height:0!important;object-fit:fill;opacity:0;pointer-events:none;z-index:1;transition:none}
+.frame:not(.scrubbing) .tl-l{opacity:0!important}
+.frame.scrubbing .hs,.frame.scrubbing .fils{visibility:hidden}
+.tdrag{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:4;width:min(340px,70%);background:rgba(255,255,255,.88);border-radius:999px;padding:6px 16px 4px;line-height:1.2;display:flex;flex-direction:column;gap:2px;box-shadow:0 4px 18px -8px rgba(0,0,0,.4)}
+.tdrag span{display:flex;justify-content:space-between;font:500 11px "Work Sans",sans-serif;color:var(--mute)}
+.tdrag i{font-style:normal}
+.tdrag input{width:100%;margin:0;accent-color:var(--ink);cursor:ew-resize;height:22px}
+.xbar{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;padding:10px max(3vw,16px) 0}
+.xb{border:1px solid var(--line);background:none;border-radius:999px;padding:6px 14px;min-height:36px;font-size:13px;color:var(--mute)}
+.xb:hover,.xb[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
+.xmem{margin:0;font-size:14px;color:var(--mute);max-width:70ch;opacity:0;transition:opacity .4s}
+.xbar.memon .xmem{opacity:1}
+@media(prefers-reduced-motion:reduce){.frame.memon .fils .l,.frame.memon .fils .t,.frame.memon .chip{animation:none;opacity:1}}
+@media(max-width:600px){.tdrag{bottom:4px;padding:2px 10px 0;width:76%}.tdrag span{font-size:10px}.tdrag input{height:16px}}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand"><h1>L'escala</h1><span id="sub"></span></div>
+  <div class="brand"><h1><a href="#facana-1960" id="home">L'escala</a></h1><span id="sub"></span></div>
   <div class="tools">
     <div class="lang" role="group" aria-label="Idioma / Language">
       <button data-l="ca">CA</button><button data-l="es">ES</button><button data-l="en">EN</button>
@@ -106,32 +274,41 @@ main{flex:1;display:flex;flex-direction:column}
 const T = {
   ca:{sub:"La memòria d'un edifici · número 282", sec:'Veure la secció', fac:'Veure la façana',
       hintSec:"Passa per sobre d'un pis i entra-hi.", hintFac:'Obre la secció per veure qui hi viu.',
-      back:'Tornar a la secció', story:'La seva història', mem:'El record', who:'Qui hi vivia?', note:'Imatge provisional: retall de la secció fins que hi hagi la foto del pis.',
+      back:'Tornar a la secció', story:'La seva història', storyIt:'La seva història', mem:'El record', who:'Qui hi vivia?', note:'Imatge provisional: retall de la secció fins que hi hagi la foto del pis.',
       enter:'Entrar a', tl:'Línia del temps', secAlt:"Secció de l'edifici", facAlt:"Façana de l'edifici",
       floor:(f,d)=>`${['','1r','2n','3r','4t','5è','6è'][f]}${d?' '+d+'a':''}`,
-      c:{familia:'Família',membres:'Membres',ofici:'Ofici',procedencia:'Procedència',anys:"Anys a l'escala",recorda:'Qui ho recorda',
+      c:{resident:'Resident',residents:'Residents',anysEd:"Anys a l'edifici",relacio:'Relació',oficis:'Oficis',tinenca:'Règim de tinença',estatcivil:'Estat civil',futur:'Ús futur',estat:'Estat',preu:'Preu de venda',gestio:'Gestió',lloguer:'Lloguer mensual',estada:'Estada mitjana',treballa:'Qui hi treballa',nom:'Nom',edat:'Edat',situacio:'Situació familiar',familia:'Família',membres:'Membres',ofici:'Ofici',procedencia:'Procedència',anys:"Anys a l'escala",recorda:'Qui ho recorda',
          portava:'Qui la portava',passava:'Què hi passava',des:'Des de',fins:'Fins a',us:'Ús',llicencia:'Llicència',empresa:'Empresa',propietari:'Propietari',viu:'Qui hi viu'}},
   es:{sub:'La memoria de un edificio · número 282', sec:'Ver la sección', fac:'Ver la fachada',
       hintSec:'Pasa por encima de un piso y entra.', hintFac:'Abre la sección para ver quién vive allí.',
-      back:'Volver a la sección', story:'Su historia', mem:'El recuerdo', who:'¿Quién vivía aquí?', note:'Imagen provisional: recorte de la sección hasta que esté la foto del piso.',
+      back:'Volver a la sección', story:'Su historia', storyIt:'Su historia', mem:'El recuerdo', who:'¿Quién vivía aquí?', note:'Imagen provisional: recorte de la sección hasta que esté la foto del piso.',
       enter:'Entrar en', tl:'Línea del tiempo', secAlt:'Sección del edificio', facAlt:'Fachada del edificio',
       floor:(f,d)=>`${f}º${d?' '+d+'ª':''}`,
-      c:{familia:'Familia',membres:'Miembros',ofici:'Oficio',procedencia:'Procedencia',anys:'Años en la escalera',recorda:'Quién lo recuerda',
+      c:{resident:'Residente',residents:'Residentes',anysEd:'Años en el edificio',relacio:'Relación',oficis:'Oficios',tinenca:'Régimen de tenencia',estatcivil:'Estado civil',futur:'Uso futuro',estat:'Estado',preu:'Precio de venta',gestio:'Gestión',lloguer:'Alquiler mensual',estada:'Estancia media',treballa:'Quién trabaja allí',nom:'Nombre',edat:'Edad',situacio:'Situación familiar',familia:'Familia',membres:'Miembros',ofici:'Oficio',procedencia:'Procedencia',anys:'Años en la escalera',recorda:'Quién lo recuerda',
          portava:'Quién la llevaba',passava:'Qué pasaba allí',des:'Desde',fins:'Hasta',us:'Uso',llicencia:'Licencia',empresa:'Empresa',propietari:'Propietario',viu:'Quién vive allí'}},
   en:{sub:'The memory of a building · number 282', sec:'See the section', fac:'See the façade',
       hintSec:'Hover over a flat and step inside.', hintFac:'Open the section to see who lives here.',
-      back:'Back to the section', story:'Their story', mem:'The memory', who:'Who lived here?', note:'Placeholder image: a crop of the section until the photo of the flat arrives.',
+      back:'Back to the section', story:'Their story', storyIt:'Its story', mem:'The memory', who:'Who lived here?', note:'Placeholder image: a crop of the section until the photo of the flat arrives.',
       enter:'Enter', tl:'Timeline', secAlt:'Section of the building', facAlt:'Façade of the building',
       floor:(f,d)=>`Floor ${f}${d?', door '+d:''}`,
-      c:{familia:'Family',membres:'Members',ofici:'Trade',procedencia:'Came from',anys:'Years in the building',recorda:'Who remembers it',
+      c:{resident:'Resident',residents:'Residents',anysEd:'Years in the building',relacio:'Relationship',oficis:'Jobs',tinenca:'Tenure',estatcivil:'Marital status',futur:'Future use',estat:'Status',preu:'Asking price',gestio:'Property management',lloguer:'Monthly rent',estada:'Average stay',treballa:'Who works there',nom:'Name',edat:'Age',situacio:'Household',familia:'Family',membres:'Members',ofici:'Trade',procedencia:'Came from',anys:'Years in the building',recorda:'Who remembers it',
          portava:'Run by',passava:'What happened there',des:'Since',fins:'Until',us:'Use',llicencia:'Licence',empresa:'Company',propietari:'Owner',viu:'Who lives there'}}
 };
 const CAMPS = {
   'veí':['familia','membres','ofici','procedencia','anys','recorda'],
+  'veí2':['familia','membres','estatcivil','ofici','procedencia','anys','recorda'],
+  'veí3':['familia','membres','relacio','oficis','procedencia','tinenca','anys','recorda'],
+  'veí4':['familia','membres','situacio','oficis','procedencia','tinenca','anys','recorda'],
+  'veí5':['residents','situacio','oficis','procedencia','tinenca','anysEd','recorda'],
+  'veí6':['resident','situacio','ofici','procedencia','tinenca','anysEd','recorda'],
+  'persona':['nom','edat','situacio','ofici','procedencia','anys','recorda'],
   'botiga':['portava','passava','des','fins','recorda'],
-  'turístic':['us','llicencia','des','viu','recorda'],
-  'oficina':['us','empresa','des','viu','recorda'],
-  'en venda':['us','propietari','des','viu','recorda'],
+  'turístic':['us','empresa','des','viu','estada','recorda'],
+  'turistic2':['us','empresa','des','estada','viu','recorda'],
+  'obres':['us','propietari','estat','des','futur','viu','recorda'],
+  'temporada':['us','gestio','des','lloguer','estada','viu','recorda'],
+  'oficina':['us','empresa','des','treballa','viu','recorda'],
+  'en venda':['us','propietari','estat','des','preu','viu','recorda'],
   'buit':['us','des','viu','recorda']
 };
 
@@ -140,8 +317,10 @@ const CAMPS = {
    pis: [planta, porta] → el nom es genera en cada idioma. nom: {ca,es,en} per als baixos.
    familia / ocupant: el nom que surt a la fitxa. fitxa: {membres:{ca,es,en}, ...} o text pla.
    foto: 'img/...' quan hi hagi la imatge del pis. record: {ca,es,en} → cita destacada. */
+const ph = (k,en,ca,es) => ({k, d:{en,ca,es}});
 const FASES = [
   { id:'1960', any:1960, etiqueta:{ca:'1960',es:'1960',en:'1960'},
+    capitol:{ca:"L'edifici com a llar",es:'El edificio como hogar',en:'The Building as a Home'},
     titol:{ca:"L'escala plena",es:'La escalera llena',en:'A full stairwell'},
     text:{ca:'Botigues als baixos i una família a cada porta. Tothom sap qui viu a cada replà.',
           es:'Tiendas en los bajos y una familia en cada puerta. Todo el mundo sabe quién vive en cada rellano.',
@@ -190,15 +369,15 @@ const FASES = [
           ofici:{ca:'Josep treballava en una impremta, Antoni era empleat de banca i Ramon treballava en una fàbrica metal·lúrgica.',es:'Josep trabajaba en una imprenta, Antoni era empleado de banca y Ramon trabajaba en una fábrica metalúrgica.',en:'Josep worked at a printing press, Antoni was a bank clerk and Ramon worked in a metalworks factory.'},
           procedencia:{ca:'Barcelona i Tarragona.',es:'Barcelona y Tarragona.',en:'Barcelona and Tarragona.'},
           anys:{ca:'11 anys (des de 1949).',es:'11 años (desde 1949).',en:'11 years (since 1949).'},
-          recorda:{ca:'Teresa Martí, veïna del 4t 2a.',es:'Teresa Martí, vecina del 4º 2ª.',en:'Teresa Martí, neighbour from floor 4, door 2.'}},
+          recorda:{ca:'María Martínez, veïna del 4t 2a.',es:'María Martínez, vecina del 4º 2ª.',en:'María Martínez, neighbour from floor 4, door 2.'}},
         historia:{
           ca:["En Josep i l'Antoni eren germans i compartien pis amb en Ramon, un amic de tota la vida. Havien començat a viure junts per repartir-se les despeses del lloguer i, amb els anys, havien construït una petita família sense vincles de sang.","Cada vespre es reunien al voltant de la taula del menjador. Sopaven, jugaven a cartes i comentaven les notícies del dia. Els diumenges rebien visites d'amics i coneguts, i el pis s'omplia de converses que sovint s'allargaven fins ben entrada la nit.","Els veïns recordaven aquell habitatge com un dels més animats de l'escala, un lloc on sempre hi havia una cadira disponible per a qui volgués entrar."],
           es:["Josep y Antoni eran hermanos y compartían piso con Ramon, un amigo de toda la vida. Habían empezado a vivir juntos para repartirse los gastos del alquiler y, con los años, habían construido una pequeña familia sin lazos de sangre.","Cada noche se reunían alrededor de la mesa del comedor. Cenaban, jugaban a cartas y comentaban las noticias del día. Los domingos recibían visitas de amigos y conocidos, y el piso se llenaba de conversaciones que a menudo se alargaban hasta bien entrada la noche.","Los vecinos recordaban aquella vivienda como una de las más animadas de la escalera, un lugar donde siempre había una silla libre para quien quisiera entrar."],
           en:["Josep and Antoni were brothers, and they shared the flat with Ramon, a lifelong friend. They had moved in together to split the rent and, over the years, had built a small family with no ties of blood.","Every evening they gathered around the dining table. They ate, played cards and talked over the day's news. On Sundays friends and acquaintances came by, and the flat filled with conversations that often ran late into the night.","The neighbours remembered it as one of the liveliest homes in the building, a place where there was always a free chair for anyone who wanted to come in."]},
-        record:{ca:'Sempre estaven tots tres al voltant de la taula. Si passaves pel replà, senties les seves converses i les rialles. A vegades deixaven la porta oberta i et convidaven a fer un cafè.',
-                es:'Siempre estaban los tres alrededor de la mesa. Si pasabas por el rellano, oías sus conversaciones y las risas. A veces dejaban la puerta abierta y te invitaban a un café.',
-                en:"The three of them were always around the table. If you walked past on the landing, you could hear them talking and laughing. Sometimes they'd leave the door open and ask you in for a coffee."},
-        recordAutor:{ca:'Teresa Martí, veïna del 4t 2a',es:'Teresa Martí, vecina del 4º 2ª',en:'Teresa Martí, neighbour from floor 4, door 2'}},
+        record:{ca:'Sempre estaven tots tres al voltant de la taula. Si passaves pel replà, senties les seves converses i les rialles. A vegades deixaven la porta oberta i et convidaven a berenar.',
+                es:'Siempre estaban los tres alrededor de la mesa. Si pasabas por el rellano, oías sus conversaciones y las risas. A veces dejaban la puerta abierta y te invitaban a merendar.',
+                en:"The three of them were always around the table. If you walked past on the landing, you could hear them talking and laughing. Sometimes they'd leave the door open and ask you in for a snack."},
+        recordAutor:{ca:'María Martínez, veïna del 4t 2a',es:'María Martínez, vecina del 4º 2ª',en:'María Martínez, neighbour from floor 4, door 2'}},
       {id:'4-2', pis:[4,2], r:[912,282,1148,385], tipus:'veí', foto:'img/pis-1960-4-2.jpg',
         escena:{ca:'L\'Antonio i la María juguen amb blocs a terra; els pares els miren.',es:'Antonio y María juegan con bloques en el suelo; sus padres los miran.',en:'Antonio and María play with blocks on the floor; their parents watch.'},
         familia:'Martínez García',
@@ -241,7 +420,7 @@ const FASES = [
           ofici:{ca:'Pintor i antic professor de dibuix en una escola d\'arts i oficis de Barcelona. Ja jubilat, continuava pintant per encàrrec i per afició.',es:'Pintor y antiguo profesor de dibujo en una escuela de artes y oficios de Barcelona. Ya jubilado, seguía pintando por encargo y por afición.',en:'Painter and former drawing teacher at a Barcelona school of arts and crafts. Retired, he still painted on commission and for pleasure.'},
           procedencia:{ca:'Barcelona, Catalunya. Nascut al barri de Gràcia, havia viscut tota la vida a la ciutat.',es:'Barcelona, Cataluña. Nacido en el barrio de Gràcia, había vivido toda la vida en la ciudad.',en:'Barcelona, Catalonia. Born in the Gràcia neighbourhood, he had lived in the city all his life.'},
           anys:{ca:'23 anys (des de 1937).',es:'23 años (desde 1937).',en:'23 years (since 1937).'},
-          recorda:{ca:'Montserrat Riera, antiga veïna del 2n 2a.',es:'Montserrat Riera, antigua vecina del 2º 2ª.',en:'Montserrat Riera, former neighbour from floor 2, door 2.'}},
+          recorda:{ca:'Montserrat Martí, antiga veïna del 1r 1a.',es:'Montserrat Martí, antigua vecina del 1º 1ª.',en:'Montserrat Martí, former neighbour from floor 1, door 1.'}},
         historia:{
           ca:["En Joaquim vivia sol des de la mort de la seva dona, l'any 1953. Sense fills, havia convertit el menjador del seu pis en un petit taller de pintura, on passava la major part dels dies davant del cavallet, al costat de la finestra.","Durant anys havia treballat com a professor de dibuix, però la pintura sempre havia estat la seva gran passió. Pintava paisatges de Barcelona, retrats de coneguts i escenes quotidianes del barri. Moltes de les seves obres s'acumulaven recolzades contra les parets, entre llibres, pinzells i pots de pintura.","Era un home tranquil i reservat, però tenia una relació especial amb els infants de l'escala. De vegades els convidava a entrar per ensenyar-los els seus quadres o els regalava petits dibuixos fets en qualsevol tros de paper.","Els veïns el recordaven per l'olor de pintura que sortia del pis, la música clàssica que escoltava a la ràdio i la llum que sempre entrava per la finestra del menjador."],
           es:["Joaquim vivía solo desde la muerte de su mujer, en 1953. Sin hijos, había convertido el comedor de su piso en un pequeño taller de pintura, donde pasaba la mayor parte de los días frente al caballete, junto a la ventana.","Durante años había trabajado como profesor de dibujo, pero la pintura siempre había sido su gran pasión. Pintaba paisajes de Barcelona, retratos de conocidos y escenas cotidianas del barrio. Muchas de sus obras se acumulaban apoyadas contra las paredes, entre libros, pinceles y botes de pintura.","Era un hombre tranquilo y reservado, pero tenía una relación especial con los niños de la escalera. A veces los invitaba a entrar para enseñarles sus cuadros o les regalaba pequeños dibujos hechos en cualquier trozo de papel.","Los vecinos lo recordaban por el olor a pintura que salía del piso, la música clásica que escuchaba en la radio y la luz que siempre entraba por la ventana del comedor."],
@@ -249,7 +428,7 @@ const FASES = [
         record:{ca:'Quan érem petits, ens quedàvem mirant com pintava. Tenia tota la casa plena de quadres i sempre ens deixava tocar els pinzells. Recordo que un dia em va dibuixar un retrat i me\'l va regalar. Encara el guardo.',
                 es:'Cuando éramos pequeños, nos quedábamos mirando cómo pintaba. Tenía toda la casa llena de cuadros y siempre nos dejaba tocar los pinceles. Recuerdo que un día me dibujó un retrato y me lo regaló. Todavía lo guardo.',
                 en:"When we were little, we'd stand and watch him paint. His whole flat was full of paintings and he always let us touch the brushes. One day he drew my portrait and gave it to me. I still have it."},
-        recordAutor:{ca:'Montserrat Riera, antiga veïna del 2n 2a',es:'Montserrat Riera, antigua vecina del 2º 2ª',en:'Montserrat Riera, former neighbour from floor 2, door 2'}},
+        recordAutor:{ca:'Montserrat Martí, antiga veïna del 1r 1a',es:'Montserrat Martí, antigua vecina del 1º 1ª',en:'Montserrat Martí, former neighbour from floor 1, door 1'}},
       {id:'2-1', pis:[2,1], r:[575,505,908,607], tipus:'veí', foto:'img/pis-1960-2-1.jpg',
         escena:{ca:'La Mercè corregeix exercicis a la taula de la cuina.',es:'Mercè corrige ejercicios en la mesa de la cocina.',en:'Mercè marks schoolwork at the kitchen table.'},
         familia:'Ferrer Solé',
@@ -258,7 +437,7 @@ const FASES = [
           ofici:{ca:'Mercè era mestra d\'escola i Antoni treballava en una impremta.',es:'Mercè era maestra de escuela y Antoni trabajaba en una imprenta.',en:'Mercè was a schoolteacher and Antoni worked at a printing press.'},
           procedencia:{ca:'Barcelona.',es:'Barcelona.',en:'Barcelona.'},
           anys:{ca:'Des de 1954.',es:'Desde 1954.',en:'Since 1954.'},
-          recorda:{ca:'Teresa, veïna del 2n 1a.',es:'Teresa, vecina del 2º 1ª.',en:'Teresa, neighbour from floor 2, door 1.'}},
+          recorda:{ca:'Teresa Berenguer, veïna del 1r 2a.',es:'Teresa Berenguer, vecina del 1º 2ª.',en:'Teresa Berenguer, neighbour from floor 1, door 2.'}},
         historia:{
           ca:["La Mercè era mestra en una escola del barri. Cada tarda, quan tornava a casa, s'asseia a la taula del menjador per corregir exercicis, preparar les classes de l'endemà o escriure cartes a les seves antigues companyes d'estudis.","El pis era petit, i la cuina i el menjador compartien un mateix espai. La taula servia per a gairebé tot: menjar, llegir, treballar i rebre les visites. Sovint, mentre la Mercè preparava les seves lliçons, l'Antoni llegia al seu costat o ordenava papers de la impremta.","A diferència de moltes dones de la seva generació, la Mercè havia continuat exercint la seva professió després de casar-se. La feina formava part de la seva identitat i defensava que les nenes havien de tenir les mateixes oportunitats d'estudi que els nens.","Els diumenges, la parella acostumava a deixar oberta la porta de la galeria perquè entrés l'aire. La roba estesa, les cortines estampades i els llibres amuntegats sobre la taula formaven part del paisatge quotidià d'aquella casa."],
           es:["Mercè era maestra en una escuela del barrio. Cada tarde, al volver a casa, se sentaba a la mesa del comedor para corregir ejercicios, preparar las clases del día siguiente o escribir cartas a sus antiguas compañeras de estudios.","El piso era pequeño, y la cocina y el comedor compartían un mismo espacio. La mesa servía para casi todo: comer, leer, trabajar y recibir visitas. A menudo, mientras Mercè preparaba sus lecciones, Antoni leía a su lado u ordenaba papeles de la imprenta.","A diferencia de muchas mujeres de su generación, Mercè había seguido ejerciendo su profesión después de casarse. El trabajo formaba parte de su identidad y defendía que las niñas tenían que tener las mismas oportunidades de estudio que los niños.","Los domingos, la pareja solía dejar abierta la puerta de la galería para que entrara el aire. La ropa tendida, las cortinas estampadas y los libros amontonados sobre la mesa formaban parte del paisaje cotidiano de aquella casa."],
@@ -266,37 +445,396 @@ const FASES = [
         record:{ca:'La Mercè sempre tenia papers damunt la taula. De vegades la sentíem llegir en veu alta mentre preparava les classes. Deia que una casa no era només un lloc per viure-hi, sinó també per pensar, aprendre i fer coses.',
                 es:'Mercè siempre tenía papeles encima de la mesa. A veces la oíamos leer en voz alta mientras preparaba las clases. Decía que una casa no era solo un lugar para vivir, sino también para pensar, aprender y hacer cosas.',
                 en:"Mercè always had papers on the table. Sometimes we heard her reading aloud while she prepared her lessons. She used to say a home wasn't just a place to live, but a place to think, learn and make things."},
-        recordAutor:{ca:'Teresa, antiga veïna del 2n 1a',es:'Teresa, antigua vecina del 2º 1ª',en:'Teresa, former neighbour from floor 2, door 1'},
+        recordAutor:{ca:'Teresa Berenguer, antiga veïna del 1r 2a',es:'Teresa Berenguer, antigua vecina del 1º 2ª',en:'Teresa Berenguer, former neighbour from floor 1, door 2'},
         nota:{ca:'Relat fictici construït per al projecte L\'escala, ambientat en la Barcelona de 1960.',es:'Relato ficticio construido para el proyecto L\'escala, ambientado en la Barcelona de 1960.',en:'A fictional account written for the L\'escala project, set in 1960s Barcelona.'}},
-      {id:'2-2', pis:[2,2], r:[912,505,1148,607], tipus:'veí', escena:{ca:'Un menjador amb plantes i un sofà vermell.',es:'Un comedor con plantas y un sofá rojo.',en:'A dining room with plants and a red sofa.'}},
-      {id:'1-1', pis:[1,1], r:[575,617,908,717], tipus:'veí', escena:{ca:'Un home llegeix el diari; algú seu al seu costat.',es:'Un hombre lee el periódico; alguien se sienta a su lado.',en:'A man reads the paper; someone sits beside him.'}},
-      {id:'1-2', pis:[1,2], r:[912,617,1148,717], tipus:'veí', escena:{ca:'Un menjador amb un aparador ple de vaixella.',es:'Un comedor con un aparador lleno de vajilla.',en:'A dining room with a dresser full of china.'}},
+      {id:'2-2', pis:[2,2], r:[912,505,1148,607], tipus:'veí', foto:'img/pis-1960-2-2.jpg',
+        escena:{ca:'En Manuel llegeix amb l\'Antonio al sofà vermell; la Isabel dibuixa a la catifa i la Carmen treballa a la taula.',es:'Manuel lee con Antonio en el sofá rojo; Isabel dibuja en la alfombra y Carmen trabaja en la mesa.',en:'Manuel reads with Antonio on the red sofa; Isabel draws on the rug and Carmen works at the table.'},
+        familia:'Martínez Romero',
+        fitxa:{
+          membres:{ca:'Manuel Martínez (39 anys), Carmen Romero (36 anys) i els seus fills, Antonio (11 anys) i Isabel (7 anys).',es:'Manuel Martínez (39 años), Carmen Romero (36 años) y sus hijos, Antonio (11 años) e Isabel (7 años).',en:'Manuel Martínez (39), Carmen Romero (36) and their children, Antonio (11) and Isabel (7).'},
+          ofici:{ca:'Manuel treballava com a mecànic en un taller de Barcelona. Carmen era modista i feia encàrrecs de costura a casa.',es:'Manuel trabajaba como mecánico en un taller de Barcelona. Carmen era modista y hacía encargos de costura en casa.',en:'Manuel worked as a mechanic in a Barcelona garage. Carmen was a dressmaker who took in sewing work at home.'},
+          procedencia:{ca:'Almeria, Andalusia.',es:'Almería, Andalucía.',en:'Almería, Andalusia.'},
+          anys:{ca:'Des de 1957.',es:'Desde 1957.',en:'Since 1957.'},
+          recorda:{ca:'Isabel Fernández, antiga veïna del 3r 1a.',es:'Isabel Fernández, antigua vecina del 3º 1ª.',en:'Isabel Fernández, former neighbour from floor 3, door 1.'}},
+        historia:{
+          ca:["La família Martínez Romero va arribar a Barcelona l'any 1957, buscant oportunitats laborals i una vida millor per als seus fills. Després de passar uns mesos en una habitació rellogada, van aconseguir instal·lar-se al segon segona.","El menjador era el centre de la vida familiar. A les tardes, en Manuel ajudava l'Antonio a llegir mentre la Isabel dibuixava estirada a la catifa. La Carmen aprofitava la llum de la finestra per preparar els patrons i prendre mides dels encàrrecs que rebia de les veïnes.","El sofà vermell havia estat una de les primeres compres de la família. El van pagar a terminis i es va convertir en el lloc on es reunien després de sopar, escoltaven la ràdio i parlaven dels familiars que havien deixat a Almeria.","Tot i les dificultats econòmiques dels primers anys, el pis es va anar omplint de plantes, fotografies i petits objectes que els recordaven la seva terra. La família va trobar en aquell edifici una nova comunitat i, amb el temps, una nova llar."],
+          es:["La familia Martínez Romero llegó a Barcelona en 1957, buscando oportunidades laborales y una vida mejor para sus hijos. Tras pasar unos meses en una habitación realquilada, consiguieron instalarse en el segundo segunda.","El comedor era el centro de la vida familiar. Por las tardes, Manuel ayudaba a Antonio a leer mientras Isabel dibujaba tumbada en la alfombra. Carmen aprovechaba la luz de la ventana para preparar los patrones y tomar medidas de los encargos que le hacían las vecinas.","El sofá rojo había sido una de las primeras compras de la familia. Lo pagaron a plazos y se convirtió en el lugar donde se reunían después de cenar, escuchaban la radio y hablaban de los familiares que habían dejado en Almería.","A pesar de las dificultades económicas de los primeros años, el piso se fue llenando de plantas, fotografías y pequeños objetos que les recordaban su tierra. La familia encontró en aquel edificio una nueva comunidad y, con el tiempo, un nuevo hogar."],
+          en:["The Martínez Romero family arrived in Barcelona in 1957, looking for work and a better life for their children. After a few months in a sublet room, they managed to settle into the second floor, door two.","The dining room was the centre of family life. In the afternoons Manuel helped Antonio with his reading while Isabel drew, lying on the rug. Carmen used the light from the window to cut patterns and take measurements for the orders she got from the neighbours.","The red sofa had been one of the family's first purchases. They paid for it in instalments, and it became the place where they gathered after dinner, listened to the radio and talked about the relatives they had left in Almería.","Despite the hardship of the early years, the flat slowly filled with plants, photographs and small objects that reminded them of home. In that building the family found a new community and, in time, a new home."]},
+        record:{ca:'Sempre recordo aquell sofà vermell i les plantes al costat de la finestra. Els nens jugaven per terra mentre el pare els llegia contes. La Carmen deia que, encara que estiguessin lluny d\'Almeria, aquell pis ja era casa seva.',
+                es:'Siempre recuerdo aquel sofá rojo y las plantas junto a la ventana. Los niños jugaban en el suelo mientras su padre les leía cuentos. Carmen decía que, aunque estuvieran lejos de Almería, aquel piso ya era su casa.',
+                en:"I always remember that red sofa and the plants by the window. The children played on the floor while their father read them stories. Carmen used to say that even though they were far from Almería, that flat was already home."},
+        recordAutor:{ca:'Isabel Fernández, antiga veïna del 3r 1a',es:'Isabel Fernández, antigua vecina del 3º 1ª',en:'Isabel Fernández, former neighbour from floor 3, door 1'},
+        nota:{ca:'Relat fictici ambientat en la Barcelona de 1960.',es:'Relato ficticio ambientado en la Barcelona de 1960.',en:'A fictional account set in 1960s Barcelona.'}},
+      {id:'1-1', pis:[1,1], r:[575,617,908,717], tipus:'veí', foto:'img/pis-1960-1-1.jpg',
+        escena:{ca:'En Josep llegeix el diari a la butaca; la Montserrat dibuixa a la catifa.',es:'Josep lee el periódico en la butaca; Montserrat dibuja en la alfombra.',en:'Josep reads the paper in his armchair; Montserrat draws on the rug.'},
+        familia:'Pujol Martí',
+        fitxa:{
+          membres:{ca:'Josep Pujol (72 anys) i la seva neta Montserrat Martí (9 anys).',es:'Josep Pujol (72 años) y su nieta Montserrat Martí (9 años).',en:'Josep Pujol (72) and his granddaughter Montserrat Martí (9).'},
+          ofici:{ca:'Josep era un antic treballador ferroviari, ja jubilat. La Montserrat estudiava a l\'escola del barri.',es:'Josep era un antiguo trabajador ferroviario, ya jubilado. Montserrat estudiaba en la escuela del barrio.',en:'Josep was a retired railway worker. Montserrat went to the local school.'},
+          procedencia:{ca:'Barcelona.',es:'Barcelona.',en:'Barcelona.'},
+          anys:{ca:'Josep hi vivia des de 1938 i la Montserrat des de 1958.',es:'Josep vivía allí desde 1938 y Montserrat desde 1958.',en:'Josep since 1938, Montserrat since 1958.'},
+          recorda:{ca:'Teresa Berenguer, antiga veïna del 1r 2a.',es:'Teresa Berenguer, antigua vecina del 1º 2ª.',en:'Teresa Berenguer, former neighbour from floor 1, door 2.'}},
+        historia:{
+          ca:["En Josep vivia sol des de la mort de la seva dona, fins que l'any 1958 va acollir la seva neta Montserrat. Els pares de la nena havien marxat a treballar a França i, mentre intentaven estabilitzar la seva situació, van decidir deixar-la a càrrec de l'avi.","La vida al pis transcorria tranquil·lament. Cada tarda, en Josep s'asseia a la seva butaca de pell per llegir el diari, mentre la Montserrat feia els deures, dibuixava o jugava sobre la catifa. Sovint, l'avi li explicava històries de quan treballava al ferrocarril, i ella li feia preguntes sobre els llocs que havia conegut.","Els diumenges escrivien cartes als pares de la Montserrat. En Josep l'ajudava amb l'ortografia i guardava totes les respostes en una capsa de fusta del menjador.","Malgrat la diferència d'edat, avi i neta havien construït una rutina compartida, feta de petites converses, silencis i companyia."],
+          es:["Josep vivía solo desde la muerte de su mujer, hasta que en 1958 acogió a su nieta Montserrat. Los padres de la niña se habían ido a trabajar a Francia y, mientras intentaban estabilizar su situación, decidieron dejarla a cargo del abuelo.","La vida en el piso transcurría tranquila. Cada tarde, Josep se sentaba en su butaca de piel a leer el periódico, mientras Montserrat hacía los deberes, dibujaba o jugaba sobre la alfombra. A menudo, el abuelo le contaba historias de cuando trabajaba en el ferrocarril, y ella le hacía preguntas sobre los lugares que había conocido.","Los domingos escribían cartas a los padres de Montserrat. Josep la ayudaba con la ortografía y guardaba todas las respuestas en una caja de madera del comedor.","A pesar de la diferencia de edad, abuelo y nieta habían construido una rutina compartida, hecha de pequeñas conversaciones, silencios y compañía."],
+          en:["Josep had lived alone since his wife died, until in 1958 he took in his granddaughter Montserrat. The girl's parents had gone to work in France and, while they tried to get settled, they decided to leave her in her grandfather's care.","Life in the flat was quiet. Every afternoon Josep sat in his leather armchair to read the paper, while Montserrat did her homework, drew or played on the rug. He often told her stories from his years on the railway, and she asked him about the places he had seen.","On Sundays they wrote letters to Montserrat's parents. Josep helped her with her spelling and kept every reply in a wooden box in the dining room.","Despite the gap in age, grandfather and granddaughter had built a shared routine made of small conversations, silences and company."]},
+        record:{ca:'Sempre els veia junts. Ell llegia el diari a la butaca i la petita jugava a terra. Quan feia bon temps, deixaven la porta del balcó oberta. Era una casa molt tranquil·la, però mai no semblava buida.',
+                es:'Siempre los veía juntos. Él leía el periódico en la butaca y la pequeña jugaba en el suelo. Cuando hacía buen tiempo, dejaban la puerta del balcón abierta. Era una casa muy tranquila, pero nunca parecía vacía.',
+                en:"I always saw them together. He read the paper in his armchair and the little one played on the floor. When the weather was good, they left the balcony door open. It was a very quiet home, but it never felt empty."},
+        recordAutor:{ca:'Teresa Berenguer, antiga veïna del 1r 2a',es:'Teresa Berenguer, antigua vecina del 1º 2ª',en:'Teresa Berenguer, former neighbour from floor 1, door 2'},
+        nota:{ca:'Relat fictici ambientat en la Barcelona de 1960.',es:'Relato ficticio ambientado en la Barcelona de 1960.',en:'A fictional account set in 1960s Barcelona.'}},
+      {id:'1-2', pis:[1,2], r:[912,617,1148,717], tipus:'veí', camps:'persona', foto:'img/pis-1960-1-2.jpg',
+        escena:{ca:'La Teresa fa mitja a la taula del menjador, al costat de l\'aparador.',es:'Teresa hace punto en la mesa del comedor, junto al aparador.',en:'Teresa knits at the dining table, beside the china cabinet.'},
+        familia:'Teresa Berenguer Casals',
+        fitxa:{
+          nom:'Teresa Berenguer Casals.',
+          edat:{ca:'76 anys.',es:'76 años.',en:'76.'},
+          situacio:{ca:'Vídua, vivia sola des de la mort del seu marit.',es:'Viuda, vivía sola desde la muerte de su marido.',en:'Widowed; she had lived alone since her husband died.'},
+          ofici:{ca:'Antiga cosidora en un taller tèxtil del barri, ja jubilada.',es:'Antigua costurera en un taller textil del barrio, ya jubilada.',en:'Retired seamstress from a local textile workshop.'},
+          procedencia:{ca:'Barcelona.',es:'Barcelona.',en:'Barcelona.'},
+          anys:{ca:'Des de 1936.',es:'Desde 1936.',en:'Since 1936.'},
+          recorda:{ca:'Montserrat, neta del veí del 1r 1a.',es:'Montserrat, nieta del vecino del 1º 1ª.',en:'Montserrat, granddaughter of the neighbour on floor 1, door 1.'}},
+        historia:{
+          ca:["La Teresa havia viscut gairebé tota la seva vida adulta en aquell pis. Des que el seu marit va morir l'any 1954, hi vivia sola, envoltada dels mobles i objectes que havien anat acumulant al llarg dels anys.","El menjador era l'espai que més estimava. Conservava un aparador ple de vaixella que només utilitzava en ocasions especials, fotografies familiars i una taula coberta amb unes estovalles de ganxet que ella mateixa havia fet.","Passava moltes tardes asseguda al costat de la finestra, cosint, llegint o observant el moviment del carrer. Tot i viure sola, mantenia una relació molt propera amb els veïns, especialment amb la petita Montserrat del primer primera, que sovint la visitava després de l'escola.","Els diumenges, els seus fills venien a dinar amb els nets. Aquells dies, el menjador recuperava el soroll i les converses que havien omplert la casa durant dècades."],
+          es:["Teresa había vivido casi toda su vida adulta en aquel piso. Desde que su marido murió en 1954, vivía sola, rodeada de los muebles y objetos que habían ido acumulando a lo largo de los años.","El comedor era el espacio que más quería. Conservaba un aparador lleno de vajilla que solo usaba en ocasiones especiales, fotografías familiares y una mesa cubierta con un mantel de ganchillo que ella misma había hecho.","Pasaba muchas tardes sentada junto a la ventana, cosiendo, leyendo u observando el movimiento de la calle. Aunque vivía sola, mantenía una relación muy cercana con los vecinos, especialmente con la pequeña Montserrat del primero primera, que a menudo la visitaba al salir del colegio.","Los domingos, sus hijos venían a comer con los nietos. Esos días, el comedor recuperaba el ruido y las conversaciones que habían llenado la casa durante décadas."],
+          en:["Teresa had spent almost all her adult life in that flat. Since her husband died in 1954 she had lived there alone, surrounded by the furniture and objects they had gathered over the years.","The dining room was the space she loved most. She kept a cabinet full of china that she only used on special occasions, family photographs, and a table covered with a crocheted tablecloth she had made herself.","She spent many afternoons by the window, sewing, reading or watching the street. Although she lived alone, she was very close to her neighbours, especially little Montserrat from the flat next door, who often came to see her after school.","On Sundays her children came to lunch with the grandchildren. On those days the dining room filled again with the noise and conversation that had filled the house for decades."]},
+        record:{ca:'La senyora Teresa sempre tenia la porta mig oberta. Quan tornava de l\'escola, de vegades entrava a saludar-la. Em donava galetes i m\'ensenyava les fotografies que guardava a l\'aparador. Deia que cada objecte de casa seva tenia una història.',
+                es:'La señora Teresa siempre tenía la puerta medio abierta. Cuando volvía del colegio, a veces entraba a saludarla. Me daba galletas y me enseñaba las fotografías que guardaba en el aparador. Decía que cada objeto de su casa tenía una historia.',
+                en:"Mrs Teresa always left her door half open. Coming home from school, I sometimes went in to say hello. She gave me biscuits and showed me the photographs she kept in the cabinet. She used to say every object in her home had a story."},
+        recordAutor:{ca:'Montserrat, antiga veïna del 1r 1a',es:'Montserrat, antigua vecina del 1º 1ª',en:'Montserrat, former neighbour from floor 1, door 1'}},
       {id:'porteria', nom:{ca:'Porteria',es:'Portería',en:'Entrance'}, r:[602,728,702,895], tipus:'botiga', escena:{ca:"El portal i l'escala.",es:'El portal y la escalera.',en:'The doorway and the stairs.'}},
       {id:'ferreteria', nom:{ca:'Ferreteria Casa Vila',es:'Ferretería Casa Vila',en:'Casa Vila hardware shop'}, r:[765,728,918,895], tipus:'botiga', escena:{ca:'Els prestatges de la ferreteria.',es:'Las estanterías de la ferretería.',en:'The shelves of the hardware shop.'}},
       {id:'garatge', nom:{ca:'Garatge',es:'Garaje',en:'Garage'}, r:[952,728,1125,895], tipus:'botiga', escena:{ca:'La persiana del garatge.',es:'La persiana del garaje.',en:'The garage shutter.'}},
       {id:'bodega', nom:{ca:'Bodega El Raval',es:'Bodega El Raval',en:'El Raval wine bar'}, r:[1198,748,1322,872], tipus:'botiga', escena:{ca:'La bodega del costat, amb el tendal obert.',es:'La bodega de al lado, con el toldo abierto.',en:'The wine bar next door, awning out.'}}
     ]},
+  /* ---------- CAPÍTOL 2 · assaig visual ----------
+     Cada foto: k = 'archive' (arxiu autèntic), 'recon' (reconstrucció amb IA, s'etiqueta com a tal) o 'photo'.
+     Quan tinguis la imatge: afegeix src:'img/...' (i credit:{ca,es,en} si és d'arxiu) i surt en lloc de la descripció. */
+  { id:'1980', tipus:'assaig', any:1987.5, rang:[1980,1995], etiqueta:{ca:'La ciutat canvia',es:'La ciudad cambia',en:'The city changes'}, curt:{ca:'Ciutat',es:'Ciudad',en:'City'},
+    capitol:{ca:'La ciutat que canvia',es:'La ciudad que cambia',en:'The Changing City'},
+    titol:{ca:'La ciutat que canvia',es:'La ciudad que cambia',en:'The Changing City'},
+    escenes:[
+      { tipus:'collage',
+        frase:{en:'A neighbourhood is not built only with bricks, but with relationships.',ca:'Un barri no es construeix només amb maons, sinó amb relacions.',es:'Un barrio no se construye solo con ladrillos, sino con relaciones.'},
+        text:{en:'For decades, working-class communities created their own social networks, local economies and collective identities. The value of the neighbourhood was deeply connected to the people who lived there.',
+              ca:"Durant dècades, les comunitats obreres van crear les seves pròpies xarxes socials, economies locals i identitats col·lectives. El valor del barri estava profundament lligat a les persones que hi vivien.",
+              es:'Durante décadas, las comunidades obreras crearon sus propias redes sociales, economías locales e identidades colectivas. El valor del barrio estaba profundamente ligado a las personas que vivían en él.'},
+        fotos:[
+          ph('archive','A narrow working-class street in Barcelona, 1960s–70s: washing hanging from the balconies, neighbours talking in the doorways. Suggested source: Arxiu Fotogràfic de Barcelona.',"Un carrer estret d'un barri obrer de Barcelona, anys 60–70: roba estesa als balcons, veïns parlant als portals. Font suggerida: Arxiu Fotogràfic de Barcelona.",'Una calle estrecha de un barrio obrero de Barcelona, años 60–70: ropa tendida en los balcones, vecinos hablando en los portales. Fuente sugerida: Arxiu Fotogràfic de Barcelona.'),
+          ph('archive','A small local shop (grocer, bakery or ironmonger) with the owner behind the counter and neighbours chatting.','Una botiga de barri (queviures, forn o ferreteria) amb el botiguer darrere el taulell i veïnes fent petar la xerrada.','Una tienda de barrio (ultramarinos, panadería o ferretería) con el tendero tras el mostrador y vecinas charlando.'),
+          ph('archive','Children playing in the street: football, skipping rope, chalk on the pavement, almost no cars.','Nens jugant al carrer: futbol, corda, guix a la vorera, gairebé sense cotxes.','Niños jugando en la calle: fútbol, comba, tiza en la acera, casi sin coches.'),
+          ph('archive','Neighbours sitting on chairs outside their doorways on a summer evening ("prendre la fresca"), or a street festival.','Veïns asseguts en cadires davant del portal una nit d\'estiu (prendre la fresca), o una festa de carrer.','Vecinos sentados en sillas delante del portal una noche de verano ("tomar el fresco"), o una fiesta de calle.')
+        ]},
+      { tipus:'scrub',
+        frase:{en:'What was once overlooked became desirable.',ca:'El que abans es menystenia es va tornar desitjable.',es:'Lo que antes se ignoraba se volvió deseable.'},
+        text:{en:'Urban regeneration, the liberalisation of the housing market and growing private investment transformed previously neglected neighbourhoods into increasingly valuable urban spaces.',
+              ca:"La regeneració urbana, la liberalització del mercat de l'habitatge i la creixent inversió privada van transformar barris abans oblidats en espais urbans cada cop més valuosos.",
+              es:'La regeneración urbana, la liberalización del mercado de la vivienda y la creciente inversión privada transformaron barrios antes olvidados en espacios urbanos cada vez más valiosos.'},
+        fotos:[
+          ph('archive','BEFORE (horizontal, full width): a traditional street in the 1980s — worn façades, old shop signs, a neighbourhood nobody was investing in.',"ABANS (horitzontal, a tota l'amplada): un carrer tradicional als anys 80 — façanes gastades, rètols antics, un barri on ningú no invertia.",'ANTES (horizontal, a todo el ancho): una calle tradicional en los años 80 — fachadas gastadas, rótulos antiguos, un barrio donde nadie invertía.'),
+          ph('archive','AFTER (same framing if possible): the street renovated in the 1990s–2000s — restored façades, new shopfronts, cleaner and more expensive.',"DESPRÉS (mateix enquadrament si pot ser): el carrer renovat als anys 90–2000 — façanes restaurades, aparadors nous, més net i més car.",'DESPUÉS (mismo encuadre si es posible): la calle renovada en los años 90–2000 — fachadas restauradas, escaparates nuevos, más limpia y más cara.'),
+          ph('archive','Construction: scaffolding, a crane or a building site between old buildings.','Obres: bastides, una grua o un solar entre edificis antics.','Obras: andamios, una grúa o un solar entre edificios antiguos.'),
+          ph('archive','A real estate advertisement: an estate agent\'s window, or an "Es ven / Se vende" sign hanging from a balcony.','Un anunci immobiliari: l\'aparador d\'una agència o un cartell d\'"Es ven" penjat d\'un balcó.','Un anuncio inmobiliario: el escaparate de una agencia o un cartel de "Se vende" colgado de un balcón.')
+        ]},
+      { tipus:'preu',
+        frase:{en:'The neighbourhood was improving. But for whom?',ca:'El barri millorava. Però per a qui?',es:'El barrio mejoraba. Pero ¿para quién?'},
+        text:{en:'As neighbourhoods became more attractive, housing values increased and new economic pressures emerged. In some areas, the communities that had shaped these places became increasingly vulnerable to displacement.',
+              ca:"A mesura que els barris es tornaven més atractius, el valor de l'habitatge augmentava i apareixien noves pressions econòmiques. En algunes zones, les comunitats que havien donat forma a aquests llocs es van tornar cada cop més vulnerables al desplaçament.",
+              es:'A medida que los barrios se volvían más atractivos, el valor de la vivienda aumentaba y surgían nuevas presiones económicas. En algunas zonas, las comunidades que habían dado forma a estos lugares se volvieron cada vez más vulnerables al desplazamiento.'},
+        parells:[
+          [ph('archive','A traditional local shop as it was: a grocer\'s, haberdashery or neighbourhood bar.','Una botiga de tota la vida tal com era: queviures, merceria o bar de barri.','Una tienda de toda la vida tal como era: ultramarinos, mercería o bar de barrio.'),
+           ph('photo','The same shopfront after the change: a more expensive business (speciality café, concept store, boutique).','El mateix local després del canvi: un negoci més car (cafeteria d\'especialitat, concept store, botiga de disseny).','El mismo local tras el cambio: un negocio más caro (cafetería de especialidad, concept store, tienda de diseño).')],
+          [ph('archive','An old "Es lloga / Se alquila" notice: handwritten, a phone number, a modest rent. Only real documents.','Un antic cartell d\'"Es lloga": escrit a mà, un telèfon, un lloguer modest. Només documents reals.','Un antiguo cartel de "Se alquila": escrito a mano, un teléfono, un alquiler modesto. Solo documentos reales.'),
+           ph('photo','A contemporary online listing for a flat in the same area: professional photos, "renovated", a much higher price (a real, dated screenshot).','Un anunci en línia actual d\'un pis de la mateixa zona: fotos professionals, "reformat", un preu molt més alt (captura real i datada).','Un anuncio online actual de un piso de la misma zona: fotos profesionales, "reformado", un precio mucho más alto (captura real y fechada).')]
+        ],
+        retrat: ph('recon','A long-term resident standing in front of a renovated building where they can no longer afford to live. A real portrait (with consent) or an AI reconstruction labelled as such.','Una veïna de tota la vida davant d\'un edifici rehabilitat on ja no es pot permetre viure. Un retrat real (amb consentiment) o una reconstrucció amb IA etiquetada.','Una vecina de toda la vida delante de un edificio rehabilitado donde ya no puede permitirse vivir. Un retrato real (con consentimiento) o una reconstrucción con IA etiquetada.')}
+    ]},
+  /* ---------- CAPÍTOL 3 · l'edifici l'any 2000 (imatges pendents) ---------- */
+  { id:'2000', any:2000, etiqueta:{ca:'2000',es:'2000',en:'2000'},
+    capitol:{ca:'Un edifici en transició',es:'Un edificio en transición',en:'A Building in Transition'},
+    titol:{ca:'Les parets eren les mateixes. La gent començava a canviar.',es:'Las paredes seguían siendo las mismas. La gente empezaba a cambiar.',en:'The walls remained the same. The people began to change.'},
+    text:{ca:'',es:'',en:''},
+    facana:'img/facana-2000.jpg', seccio:'img/seccio-2000.jpg', mida:[1672,933],
+    phFacana: ph('recon','Façade of no. 282 around 2000, same framing as 1960 and today (1671 × 941 px): the same building with the first signs of change — some balconies renovated, new windows, the ironmonger\'s gone, a "Se vende" sign.','Façana del 282 cap al 2000, mateix enquadrament que 1960 i avui (1671 × 941 px): el mateix edifici amb els primers canvis — alguns balcons reformats, finestres noves, la ferreteria tancada, un cartell d\'"Es ven".','Fachada del 282 hacia el 2000, mismo encuadre que 1960 y hoy (1671 × 941 px): el mismo edificio con los primeros cambios — algunos balcones reformados, ventanas nuevas, la ferretería cerrada, un cartel de "Se vende".'),
+    phSeccio: ph('recon','Section of the building in 2000, same framing as the other sections: old neighbours and new residents side by side — original interiors next to renovated flats, changing lifestyles.','Secció de l\'edifici el 2000, mateix enquadrament que les altres seccions: veïns de sempre i nous residents conviuen — interiors originals al costat de pisos reformats, maneres de viure que canvien.','Sección del edificio en 2000, mismo encuadre que las otras secciones: vecinos de siempre y nuevos residentes conviven — interiores originales junto a pisos reformados, formas de vida que cambian.'),
+    pisos:[
+      {id:'5', pis:[5], r:[573,147,1033,263], tipus:'veí', camps:'veí2', foto:'img/pis-2000-5.jpg',
+        escena:{ca:'La Mercè fa mitja a la butaca; al costat, la cuina.',es:'Mercè hace punto en la butaca; al lado, la cocina.',en:'Mercè knits in her armchair; next door, the kitchen.'},
+        familia:'Ferrer Solé',
+        fitxa:{
+          membres:{ca:'Mercè Ferrer (74 anys)',es:'Mercè Ferrer (74 años)',en:'Mercè Ferrer (74)'},
+          estatcivil:{ca:'Vídua',es:'Viuda',en:'Widowed'},
+          ofici:{ca:'Mestra d\'escola jubilada',es:'Maestra de escuela jubilada',en:'Retired schoolteacher'},
+          procedencia:'Barcelona',
+          anys:{ca:'Des de 1954',es:'Desde 1954',en:'Since 1954'},
+          recorda:{ca:'La seva filla i els veïns de l\'escala.',es:'Su hija y los vecinos de la escalera.',en:'Her daughter and the neighbours in the building.'}},
+        historia:{
+          ca:["La Mercè vivia sola des de la mort del seu marit. Els fills havien marxat de casa feia anys, però cada diumenge tornaven per dinar amb ella.","El pis conservava bona part dels mobles originals, fotografies familiars i objectes acumulats al llarg de gairebé cinquanta anys. Passava les tardes llegint, fent mitja i escoltant la ràdio.","Amb el temps, havia vist marxar molts dels antics veïns i arribar-ne de nous."],
+          es:["Mercè vivía sola desde la muerte de su marido. Los hijos se habían ido de casa hacía años, pero cada domingo volvían a comer con ella.","El piso conservaba buena parte de los muebles originales, fotografías familiares y objetos acumulados a lo largo de casi cincuenta años. Pasaba las tardes leyendo, haciendo punto y escuchando la radio.","Con el tiempo, había visto marcharse a muchos de los antiguos vecinos y llegar otros nuevos."],
+          en:["Mercè had lived alone since her husband died. Her children had left home years before, but every Sunday they came back for lunch with her.","The flat kept much of the original furniture, family photographs and objects gathered over almost fifty years. She spent her afternoons reading, knitting and listening to the radio.","Over time she had watched many of the old neighbours leave and new ones arrive."]},
+        record:{ca:'La mare no volia marxar d\'aquell pis. Deia que tota la seva vida era allà dins.',es:'Mi madre no quería irse de aquel piso. Decía que toda su vida estaba allí dentro.',en:'My mother didn\'t want to leave that flat. She said her whole life was in there.'},
+        recordAutor:{ca:'La seva filla',es:'Su hija',en:'Her daughter'}},
+      {id:'4', pis:[4], r:[573,273,1033,380], tipus:'veí', camps:'veí3', foto:'img/pis-2000-4.jpg',
+        escena:{ca:'Els tres germans al sofà, sota els cartells de cinema.',es:'Los tres hermanos en el sofá, bajo los carteles de cine.',en:'The three siblings on the sofa, beneath the film posters.'},
+        familia:'Riera Vidal',
+        fitxa:{
+          membres:{ca:'Marc (27 anys), Laura (24 anys) i David (21 anys)',es:'Marc (27 años), Laura (24 años) y David (21 años)',en:'Marc (27), Laura (24) and David (21)'},
+          relacio:{ca:'Germans',es:'Hermanos',en:'Siblings'},
+          oficis:{ca:'Informàtic, estudiant de Belles Arts i dependent.',es:'Informático, estudiante de Bellas Artes y dependiente.',en:'IT worker, Fine Arts student and shop assistant.'},
+          procedencia:'Barcelona',
+          tinenca:{ca:'Lloguer',es:'Alquiler',en:'Rented'},
+          anys:{ca:'Des de 1999',es:'Desde 1999',en:'Since 1999'},
+          recorda:{ca:'Els tres germans i els seus amics.',es:'Los tres hermanos y sus amigos.',en:'The three siblings and their friends.'}},
+        historia:{
+          ca:["Els tres germans van decidir compartir pis quan van independitzar-se de casa dels pares. Repartien les despeses del lloguer i compaginaven els estudis amb les seves primeres feines.","El menjador era el centre de la convivència: hi miraven pel·lícules, escoltaven música i organitzaven sopars amb amics. Els mobles eren heretats o de segona mà, i les parets estaven plenes de cartells de cinema.","El pis representava la seva primera experiència de llibertat i independència."],
+          es:["Los tres hermanos decidieron compartir piso cuando se independizaron de casa de sus padres. Se repartían los gastos del alquiler y compaginaban los estudios con sus primeros trabajos.","El comedor era el centro de la convivencia: allí veían películas, escuchaban música y organizaban cenas con amigos. Los muebles eran heredados o de segunda mano, y las paredes estaban llenas de carteles de cine.","El piso representaba su primera experiencia de libertad e independencia."],
+          en:["The three siblings decided to share a flat when they left their parents' home. They split the rent and combined their studies with their first jobs.","The living room was the heart of life together: they watched films, listened to music and hosted dinners with friends. The furniture was inherited or second-hand, and the walls were covered in film posters.","The flat was their first taste of freedom and independence."]},
+        record:{ca:'No teníem gaires diners, però sempre hi havia lloc per a un amic més a taula.',es:'No teníamos mucho dinero, pero siempre había sitio para un amigo más en la mesa.',en:'We didn\'t have much money, but there was always room for one more friend at the table.'},
+        recordAutor:'Laura Riera'},
+      {id:'3', pis:[3], r:[573,390,1033,493], tipus:'veí', camps:'veí4', foto:'img/pis-2000-3.jpg',
+        escena:{ca:'En Marc i la Núria juguen amb el Pau; al fons, l\'habitació del bressol.',es:'Marc y Núria juegan con Pau; al fondo, la habitación de la cuna.',en:'Marc and Núria play with Pau; behind them, the nursery.'},
+        familia:'Soler Vidal',
+        fitxa:{
+          membres:{ca:'Marc Soler (30 anys), Núria Vidal (28 anys) i el seu fill Pau (11 mesos).',es:'Marc Soler (30 años), Núria Vidal (28 años) y su hijo Pau (11 meses).',en:'Marc Soler (30), Núria Vidal (28) and their son Pau (11 months).'},
+          situacio:{ca:'Parella de pares primerencs.',es:'Pareja de padres primerizos.',en:'A couple of first-time parents.'},
+          oficis:{ca:'Marc, tècnic informàtic; Núria, administrativa.',es:'Marc, técnico informático; Núria, administrativa.',en:'Marc, IT technician; Núria, office administrator.'},
+          procedencia:'Barcelona.',
+          tinenca:{ca:'Propietat amb hipoteca.',es:'Propiedad con hipoteca.',en:'Owned, with a mortgage.'},
+          anys:'1998–2015.',
+          recorda:{ca:'Una antiga veïna del replà.',es:'Una antigua vecina del rellano.',en:'A former neighbour from the same landing.'}},
+        historia:{
+          ca:["Van comprar el pis poc abans de tenir el seu primer fill. Amb l'arribada del Pau, van transformar l'habitació que utilitzaven com a despatx en una habitació infantil.","Durant els primers anys, compaginaven la feina amb la criança i sovint demanaven ajuda als veïns. El menjador es va omplir progressivament de joguines, fotografies familiars i objectes quotidians.","El 2015 van vendre el pis i es van traslladar fora de Barcelona, buscant un habitatge més gran."],
+          es:["Compraron el piso poco antes de tener a su primer hijo. Con la llegada de Pau, transformaron la habitación que usaban como despacho en una habitación infantil.","Durante los primeros años, compaginaban el trabajo con la crianza y a menudo pedían ayuda a los vecinos. El comedor se fue llenando poco a poco de juguetes, fotografías familiares y objetos cotidianos.","En 2015 vendieron el piso y se trasladaron fuera de Barcelona, buscando una vivienda más grande."],
+          en:["They bought the flat shortly before having their first child. When Pau arrived, they turned the room they used as a study into a nursery.","In the early years they juggled work and childcare and often asked the neighbours for help. Little by little the living room filled with toys, family photographs and everyday things.","In 2015 they sold the flat and moved out of Barcelona, looking for a bigger home."]},
+        record:{ca:'Quan va néixer el Pau, ens van picar a totes les portes de l\'escala per presentar-nos-el. Al cap d\'un temps ja el sentíem córrer pel passadís. Sembla que fos ahir.',
+                es:'Cuando nació Pau, llamaron a todas las puertas de la escalera para presentárnoslo. Al cabo de un tiempo ya lo oíamos correr por el pasillo. Parece que fue ayer.',
+                en:'When Pau was born, they knocked on every door in the building to introduce him to us. Before long we could hear him running down the hallway. It feels like yesterday.'},
+        recordAutor:{ca:'Antiga veïna de l\'edifici',es:'Antigua vecina del edificio',en:'A former neighbour in the building'}},
+      {id:'2', pis:[2], r:[573,503,1033,593], tipus:'veí', camps:'veí5', foto:'img/pis-2000-2.jpg',
+        escena:{ca:'En Jordi i l\'Àlex miren la televisió al sofà.',es:'Jordi y Àlex ven la televisión en el sofá.',en:'Jordi and Àlex watch TV on the sofa.'},
+        familia:{ca:'Jordi Ferrer i Àlex Martí',es:'Jordi Ferrer y Àlex Martí',en:'Jordi Ferrer and Àlex Martí'},
+        fitxa:{
+          residents:{ca:'Jordi Ferrer (34 anys) i Àlex Martí (37 anys).',es:'Jordi Ferrer (34 años) y Àlex Martí (37 años).',en:'Jordi Ferrer (34) and Àlex Martí (37).'},
+          situacio:{ca:'Parella sentimental, casats des del 2006.',es:'Pareja sentimental, casados desde 2006.',en:'Partners, married since 2006.'},
+          oficis:{ca:'Jordi, professor de secundària; Àlex, llibreter.',es:'Jordi, profesor de secundaria; Àlex, librero.',en:'Jordi, secondary-school teacher; Àlex, bookseller.'},
+          procedencia:{ca:'Barcelona i Girona.',es:'Barcelona y Girona.',en:'Barcelona and Girona.'},
+          tinenca:{ca:'Lloguer.',es:'Alquiler.',en:'Rented.'},
+          anysEd:'1999–2018.',
+          recorda:{ca:'Una antiga veïna del segon pis.',es:'Una antigua vecina del segundo piso.',en:'A former neighbour from the second floor.'}},
+        historia:{
+          ca:["En Jordi i l'Àlex van començar a viure junts el 1999. Van anar construint una llar compartida, plena de llibres, pel·lícules, fotografies i mobles que havien anat comprant amb els anys.","El 2006, després de l'aprovació del matrimoni igualitari a Espanya, es van casar i ho van celebrar amb amics i alguns veïns de l'edifici.","El 2018, el propietari no els va renovar el contracte de lloguer. Després de gairebé vint anys al mateix pis, van haver de marxar del barri."],
+          es:["Jordi y Àlex empezaron a vivir juntos en 1999. Fueron construyendo un hogar compartido, lleno de libros, películas, fotografías y muebles que habían ido comprando con los años.","En 2006, tras la aprobación del matrimonio igualitario en España, se casaron y lo celebraron con amigos y algunos vecinos del edificio.","En 2018, el propietario no les renovó el contrato de alquiler. Después de casi veinte años en el mismo piso, tuvieron que irse del barrio."],
+          en:["Jordi and Àlex moved in together in 1999. Over time they built a shared home, full of books, films, photographs and furniture they had bought over the years.","In 2006, after same-sex marriage was legalised in Spain, they got married and celebrated with friends and some of the neighbours.","In 2018 the landlord did not renew their lease. After almost twenty years in the same flat, they had to leave the neighbourhood."]},
+        record:{ca:'Sempre tenien música posada els diumenges. Quan es van casar, ens van convidar a tots a prendre una copa de cava. Encara recordo el dia que van marxar, amb totes aquelles caixes plenes de llibres.',
+                es:'Siempre tenían música puesta los domingos. Cuando se casaron, nos invitaron a todos a tomar una copa de cava. Todavía recuerdo el día que se fueron, con todas aquellas cajas llenas de libros.',
+                en:'They always had music playing on Sundays. When they got married, they invited all of us for a glass of cava. I still remember the day they left, with all those boxes full of books.'},
+        recordAutor:{ca:'Antiga veïna de l\'edifici',es:'Antigua vecina del edificio',en:'A former neighbour in the building'}},
+      {id:'1', pis:[1], r:[573,603,1033,680], tipus:'veí', camps:'veí6', foto:'img/pis-2000-1.jpg',
+        escena:{ca:'L\'Adrià treballa a l\'ordinador; al costat, la sala i el dormitori.',es:'Adrià trabaja en el ordenador; al lado, el salón y el dormitorio.',en:'Adrià works at his computer; next to him, the living room and the bedroom.'},
+        familia:'Adrià Roca',
+        fitxa:{
+          resident:{ca:'Adrià Roca (27 anys).',es:'Adrià Roca (27 años).',en:'Adrià Roca (27).'},
+          situacio:{ca:'Solter, viu sol.',es:'Soltero, vive solo.',en:'Single, lives alone.'},
+          ofici:{ca:'Programador informàtic.',es:'Programador informático.',en:'Software developer.'},
+          procedencia:'Barcelona.',
+          tinenca:{ca:'Lloguer.',es:'Alquiler.',en:'Rented.'},
+          anysEd:'2002–2011.',
+          recorda:{ca:'Un antic veí del replà.',es:'Un antiguo vecino del rellano.',en:'A former neighbour from the same landing.'}},
+        historia:{
+          ca:["L'Adrià es va independitzar amb el seu primer contracte de feina estable. Va moblar el pis amb alguns mobles heretats dels seus pares i altres que va comprar de segona mà.","Passava moltes hores davant de l'ordinador, descobrint Internet, descarregant música i parlant amb els amics pel Messenger. Els caps de setmana acostumava a convidar-los a sopar i veure pel·lícules.","El 2011, després de quedar-se sense feina en plena crisi econòmica, va haver de deixar el pis i tornar temporalment a casa dels seus pares."],
+          es:["Adrià se independizó con su primer contrato de trabajo estable. Amuebló el piso con algunos muebles heredados de sus padres y otros que compró de segunda mano.","Pasaba muchas horas delante del ordenador, descubriendo Internet, descargando música y hablando con los amigos por el Messenger. Los fines de semana solía invitarlos a cenar y ver películas.","En 2011, después de quedarse sin trabajo en plena crisis económica, tuvo que dejar el piso y volver temporalmente a casa de sus padres."],
+          en:["Adrià moved out on his own with his first stable job. He furnished the flat with some pieces inherited from his parents and others bought second-hand.","He spent long hours at the computer, discovering the internet, downloading music and chatting with friends on Messenger. At weekends he often had them over for dinner and films.","In 2011, after losing his job in the middle of the economic crisis, he had to give up the flat and move back in with his parents for a while."]},
+        record:{ca:'Va ser el primer de l\'escala que va tenir Internet de banda ampla. Quan teníem algun problema amb l\'ordinador, sempre anàvem a picar-li a la porta.',
+                es:'Fue el primero de la escalera que tuvo Internet de banda ancha. Cuando teníamos algún problema con el ordenador, siempre íbamos a llamar a su puerta.',
+                en:'He was the first in the building to have broadband. Whenever we had a problem with our computer, we\'d go and knock on his door.'},
+        recordAutor:{ca:'Antic veí de l\'edifici',es:'Antiguo vecino del edificio',en:'A former neighbour in the building'}},
+      {id:'porteria', nom:{ca:'Porteria',es:'Portería',en:'Entrance'}, r:[623,723,717,893], tipus:'botiga', escena:{ca:"El portal i l'escala.",es:'El portal y la escalera.',en:'The doorway and the stairs.'}},
+      {id:'fotografia', nom:{ca:'Botiga de fotografia',es:'Tienda de fotografía',en:'Photo shop'}, r:[761,723,899,893], tipus:'botiga', escena:{ca:'On abans hi havia la ferreteria, ara es revelen fotos.',es:'Donde antes estaba la ferretería, ahora se revelan fotos.',en:'Where the hardware shop used to be, photos are now developed.'}},
+      {id:'videoclub', nom:{ca:'Videoclub',es:'Videoclub',en:'Video club'}, r:[927,723,1057,893], tipus:'botiga', escena:{ca:'El garatge s\'ha convertit en un videoclub.',es:'El garaje se ha convertido en un videoclub.',en:'The garage has become a video club.'}},
+      {id:'pizzeria', nom:{ca:'Pizzeria',es:'Pizzería',en:'Pizzeria'}, r:[1196,746,1314,893], tipus:'botiga', escena:{ca:'On hi havia la bodega del costat, ara hi ha una pizzeria.',es:'Donde estaba la bodega de al lado, ahora hay una pizzería.',en:'Where the wine bar next door used to be, there is now a pizzeria.'}}
+    ]},
+  /* ---------- CAPÍTOL 4 · assaig visual ---------- */
+  { id:'2008', tipus:'assaig', fred:true, any:2016.5, rang:[2008,2025], etiqueta:{ca:'La casa, un actiu',es:'La casa, un activo',en:'Home as asset'}, curt:{ca:'Actiu',es:'Activo',en:'Asset'},
+    capitol:{ca:"Quan l'habitatge es converteix en un actiu",es:'Cuando la vivienda se convierte en un activo',en:'When Housing Becomes an Asset'},
+    titol:{ca:"Quan l'habitatge es converteix en un actiu",es:'Cuando la vivienda se convierte en un activo',en:'When Housing Becomes an Asset'},
+    escenes:[
+      { tipus:'bombolla', sat:.85,
+        frase:{en:'Housing became a promise of wealth.',ca:"L'habitatge es va convertir en una promesa de riquesa.",es:'La vivienda se convirtió en una promesa de riqueza.'},
+        text:{en:'The expansion of the real estate market encouraged property ownership, investment and debt. When the housing bubble collapsed in 2008, many families lost their homes while properties remained empty.',
+              ca:"L'expansió del mercat immobiliari va fomentar la propietat, la inversió i l'endeutament. Quan la bombolla immobiliària va esclatar el 2008, moltes famílies van perdre la seva llar mentre els habitatges quedaven buits.",
+              es:'La expansión del mercado inmobiliario fomentó la propiedad, la inversión y el endeudamiento. Cuando la burbuja inmobiliaria estalló en 2008, muchas familias perdieron su hogar mientras las viviendas quedaban vacías.'},
+        fotos:[
+          ph('archive','The building boom, mid-2000s: cranes over new blocks under construction.','El boom de la construcció, mitjans dels 2000: grues sobre blocs nous en obres.','El boom de la construcción, mediados de los 2000: grúas sobre bloques nuevos en obras.'),
+          ph('archive','Mortgage documents on a kitchen table: a loan agreement, bank stamps, signatures.','Documents d\'hipoteca sobre la taula de la cuina: un contracte de préstec, segells del banc, signatures.','Documentos de hipoteca sobre la mesa de la cocina: un contrato de préstamo, sellos del banco, firmas.'),
+          ph('archive','Property advertisements from the boom years: an agency window full of listings, "buy now" slogans.','Anuncis immobiliaris dels anys del boom: un aparador ple de pisos, eslògans de "compra ara".','Anuncios inmobiliarios de los años del boom: un escaparate lleno de pisos, eslóganes de "compra ahora".'),
+          ph('archive','After 2008: an unfinished or empty building, or an eviction notice on a door.','Després del 2008: un edifici a mig fer o buit, o un avís de desnonament en una porta.','Después de 2008: un edificio a medio construir o vacío, o un aviso de desahucio en una puerta.')
+        ]},
+      { tipus:'divisio', sat:.7,
+        frase:{en:'From living somewhere to staying somewhere.',ca:"De viure en un lloc a allotjar-s'hi.",es:'De vivir en un lugar a alojarse en él.'},
+        text:{en:'The expansion of short-term accommodation transformed residential spaces into temporary destinations. In neighbourhoods under intense tourist pressure, homes increasingly competed with businesses designed to generate income from visitors.',
+              ca:"L'expansió dels allotjaments de curta durada va transformar espais residencials en destinacions temporals. Als barris amb una forta pressió turística, les llars competien cada cop més amb negocis pensats per obtenir ingressos dels visitants.",
+              es:'La expansión de los alojamientos de corta estancia transformó espacios residenciales en destinos temporales. En los barrios con una fuerte presión turística, los hogares competían cada vez más con negocios pensados para obtener ingresos de los visitantes.'},
+        casa:{k:'recon', src:'img/pis-1960-5-1.jpg', d:{en:'Miquel Soler at his table, 5th floor, door 1, 1960.',ca:'En Miquel Soler a la seva taula, 5è 1a, 1960.',es:'Miquel Soler en su mesa, 5º 1ª, 1960.'}},
+        turistic: ph('recon','The same flat (5th floor, door 1) today, as a tourist apartment, same framing as Miquel\'s photo: standardised furniture, neutral decoration, folded white towels on the bed, a welcome card with the Wi-Fi password and a keybox with an access code.','El mateix pis (5è 1a) avui, convertit en pis turístic, mateix enquadrament que la foto d\'en Miquel: mobles estandarditzats, decoració neutra, tovalloles blanques plegades al llit, una targeta de benvinguda amb la contrasenya del wifi i un cofre de claus amb codi.','El mismo piso (5º 1ª) hoy, convertido en piso turístico, mismo encuadre que la foto de Miquel: muebles estandarizados, decoración neutra, toallas blancas dobladas sobre la cama, una tarjeta de bienvenida con la contraseña del wifi y una caja de llaves con código.')},
+      { tipus:'anunci', sat:.55,
+        frase:{en:'A home is no longer valued only by who lives in it, but by how much money it can generate.',ca:'Una llar ja no es valora només per qui hi viu, sinó pels diners que pot generar.',es:'Un hogar ya no se valora solo por quién vive en él, sino por el dinero que puede generar.'},
+        text:{en:'Housing increasingly became a financial asset. Its exchange value and potential profitability began to compete with its social function as a place to live.',
+              ca:"L'habitatge es va convertir cada cop més en un actiu financer. El seu valor de canvi i la seva rendibilitat potencial van començar a competir amb la seva funció social com a lloc per viure.",
+              es:'La vivienda se convirtió cada vez más en un activo financiero. Su valor de cambio y su rentabilidad potencial empezaron a competir con su función social como lugar para vivir.'}},
+      { tipus:'apagar', sat:.4,
+        frase:{en:'Gentrification does not necessarily destroy buildings. It can displace the people who live in them.',ca:'La gentrificació no destrueix necessàriament els edificis. Pot desplaçar les persones que hi viuen.',es:'La gentrificación no destruye necesariamente los edificios. Puede desplazar a las personas que viven en ellos.'},
+        text:{en:'Rising housing costs and changing residential uses can make it increasingly difficult for long-term residents to remain in their neighbourhoods. As they leave, social relationships, local businesses and collective memories can disappear with them.',
+              ca:"L'augment del cost de l'habitatge i els canvis en els usos residencials poden fer cada cop més difícil que els veïns de tota la vida es quedin als seus barris. Quan marxen, poden desaparèixer amb ells les relacions socials, els comerços de proximitat i la memòria col·lectiva.",
+              es:'El aumento del coste de la vivienda y los cambios en los usos residenciales pueden hacer cada vez más difícil que los vecinos de toda la vida permanezcan en sus barrios. Cuando se van, pueden desaparecer con ellos las relaciones sociales, los comercios de proximidad y la memoria colectiva.'}}
+    ]},
   { id:'avui', any:2026, etiqueta:{ca:'Avui',es:'Hoy',en:'Today'},
+    capitol:{ca:"L'edifici sense la seva gent",es:'El edificio sin su gente',en:'The Building Without Its People'},
     titol:{ca:'282-282',es:'282-282',en:'282-282'},
     text:{ca:"L'edifici s'ha tornat a construir. Les portes ja no tenen nom.",
           es:'El edificio se ha vuelto a construir. Las puertas ya no tienen nombre.',
           en:'The building has been rebuilt. The doors no longer have names.'},
     facana:'img/facana-avui.jpg', seccio:'img/seccio-avui.jpg', mida:[1672,940],
     pisos:[
-      {id:'6', pis:[6], r:[608,158,1120,248], tipus:'oficina', ocupant:'TechFinder', escena:{ca:'Una oficina amb les cadires buides.',es:'Una oficina con las sillas vacías.',en:'An office with empty chairs.'}},
-      {id:'5-1', pis:[5,1], r:[608,260,818,345], tipus:'turístic', escena:{ca:'Un dormitori preparat per al proper hoste.',es:'Un dormitorio preparado para el próximo huésped.',en:'A bedroom made up for the next guest.'}},
-      {id:'5-2', pis:[5,2], r:[845,260,1120,345], tipus:'turístic', ocupant:'Barcelona Stay', escena:{ca:'Un menjador sense ningú.',es:'Un comedor sin nadie.',en:'A dining room with no one in it.'}},
-      {id:'4', pis:[4], r:[608,357,1120,443], tipus:'en venda', ocupant:{ca:'En venda',es:'En venta',en:'For sale'}, escena:{ca:'Parets arrencades. Un cartell: inversió, pisos premium.',es:'Paredes arrancadas. Un cartel: inversión, pisos premium.',en:'Stripped walls. A sign: investment, premium flats.'}},
-      {id:'3', pis:[3], r:[608,455,1120,530], tipus:'oficina', ocupant:'Vela Capital', escena:{ca:'Una oficina amb els llums encesos.',es:'Una oficina con las luces encendidas.',en:'An office with the lights on.'}},
-      {id:'2-1', pis:[2,1], r:[608,540,818,615], tipus:'turístic', escena:{ca:'Un dormitori amb la llum de la tauleta encesa.',es:'Un dormitorio con la luz de la mesita encendida.',en:'A bedroom with the bedside lamp on.'}},
-      {id:'2-2', pis:[2,2], r:[845,540,1120,615], tipus:'turístic', ocupant:'Tourist Apartments BCN', escena:{ca:'Un menjador idèntic al del 5è.',es:'Un comedor idéntico al del 5º.',en:'A dining room identical to the one on floor 5.'}},
-      {id:'1-1', pis:[1,1], r:[608,627,818,705], tipus:'buit', escena:{ca:'Un sofà tapat amb plàstic.',es:'Un sofá tapado con plástico.',en:'A sofa under plastic sheeting.'}},
-      {id:'1-2', pis:[1,2], r:[845,627,1120,705], tipus:'buit', escena:{ca:'Caixes de mudança per obrir, o per endur-se.',es:'Cajas de mudanza por abrir, o por llevarse.',en:'Moving boxes, waiting to be opened or taken away.'}},
+      {id:'6', pis:[6], r:[608,158,1120,248], tipus:'oficina', ocupant:'TechFinder', foto:'img/pis-avui-6.jpg',
+        escena:{ca:'L\'oficina vista des del carrer, a través del vidre.',es:'La oficina vista desde la calle, a través del cristal.',en:'The office seen from the street, through the glass.'},
+        fitxa:{
+          us:{ca:'Oficines privades · Sector tecnològic',es:'Oficinas privadas · Sector tecnológico',en:'Private offices · Technology sector'},
+          empresa:'TechFinder', des:'2021',
+          treballa:{ca:'Treballadors que entren i surten',es:'Empleados que entran y salen',en:'Employees who come and go'}},
+        historia:{
+          ca:["El que abans era un habitatge s'ha convertit en una oficina moderna. Les parets que separaven dormitoris, cuines i sales d'estar han desaparegut, substituïdes per taules, ordinadors i espais de reunió.","TechFinder ocupa l'espai en horari laboral. Els treballadors arriben al matí i marxen al vespre. La majoria no saben com era l'edifici abans de la reforma, ni qui hi vivia.","L'oficina és funcional, neta i gairebé intercanviable amb qualsevol altre lloc de treball de la ciutat. Res del seu interior revela les vides domèstiques que van ocupar aquestes estances."],
+          es:["Lo que antes era una vivienda se ha transformado en una oficina moderna. Las paredes que separaban dormitorios, cocinas y salas de estar han desaparecido, sustituidas por mesas, ordenadores y zonas de reunión.","TechFinder ocupa el espacio en horario laboral. Los empleados llegan por la mañana y se van por la tarde. La mayoría no sabe cómo era el edificio antes de la reforma, ni quién vivía aquí.","La oficina es funcional, limpia y casi intercambiable con cualquier otro lugar de trabajo de la ciudad. Nada en su interior revela las vidas domésticas que ocuparon estas estancias."],
+          en:["What was once a residential apartment has been transformed into a modern office. The walls that separated bedrooms, kitchens and living spaces have disappeared, replaced by desks, computers and meeting areas.","TechFinder occupies the space during working hours. Employees arrive in the morning and leave in the evening. Most do not know what the building looked like before the renovation, or who lived here.","The office is functional, clean and almost interchangeable with any other workplace in the city. Nothing in its interior reveals the domestic lives that once occupied these rooms."]},
+        senseRecord:{
+          ca:['No hi ha cap testimoni recollit.',"No s'ha conservat cap història personal. Ningú no recorda una infantesa, una reunió familiar o un diumenge qualsevol en aquest espai.","L'adreça es manté. Els records, no."],
+          es:['No hay testimonios recogidos.','No se ha conservado ninguna historia personal. Nadie recuerda una infancia, una reunión familiar o un domingo cualquiera en este espacio.','La dirección permanece. Los recuerdos, no.'],
+          en:['No testimonies recorded.','No personal stories have been preserved. No one recalls a childhood, a family gathering or an ordinary Sunday in this space.','The address remains. The memories do not.']}},
+      {id:'5-1', pis:[5,1], r:[608,260,818,345], tipus:'temporada', foto:'img/pis-avui-5-1.jpg',
+        ocupant:{ca:'Allotjament de lloguer temporal',es:'Alojamiento de alquiler temporal',en:'Temporary Rental Accommodation'},
+        escena:{ca:'Un dormitori neutre, preparat per al proper llogater.',es:'Un dormitorio neutro, preparado para el próximo inquilino.',en:'A neutral bedroom, ready for the next tenant.'},
+        fitxa:{
+          us:{ca:'Lloguer residencial de curta durada',es:'Alquiler residencial de corta duración',en:'Short-term residential rental'},
+          gestio:{ca:'Propietari particular',es:'Propietario particular',en:'Private landlord'},
+          des:'2022',
+          lloguer:{ca:'1.250 €',es:'1.250 €',en:'€1,250'},
+          estada:{ca:'3–6 mesos',es:'3–6 meses',en:'3–6 months'},
+          viu:{ca:'Llogaters temporals',es:'Inquilinos temporales',en:'Temporary tenants'}},
+        historia:{
+          ca:["Abans una llar familiar permanent, aquest pis s'ha transformat en un allotjament temporal. Els mobles són mínims, les parets neutres i gairebé cada objecte s'ha triat perquè sigui fàcil de substituir.","Els llogaters hi arriben per uns quants mesos, sovint per feina o estudis, abans de traslladar-se a un altre lloc. Desfan només el que necessiten, sabent que la seva estada té data de caducitat.","El pis ofereix un lloc on dormir, però poques oportunitats per arrelar-s'hi. Poques vegades s'hi pengen fotografies, els mobles no canvien i les pertinences personals desapareixen amb cada sortida.","Quan un llogater se'n va, n'arriba un altre. L'habitació es manté gairebé idèntica, sigui qui sigui qui l'ocupi."],
+          es:["Antes un hogar familiar permanente, este piso se ha transformado en un alojamiento temporal. Los muebles son mínimos, las paredes neutras y casi cada objeto se ha elegido para que sea fácil de sustituir.","Los inquilinos llegan para unos meses, a menudo por trabajo o estudios, antes de mudarse a otro lugar. Deshacen solo lo que necesitan, sabiendo que su estancia tiene fecha de caducidad.","El piso ofrece un lugar donde dormir, pero pocas oportunidades de echar raíces. Rara vez se cuelgan fotografías, los muebles no cambian y las pertenencias personales desaparecen con cada salida.","Cuando un inquilino se va, llega otro. La habitación sigue casi idéntica, sea quien sea quien la ocupe."],
+          en:["Once a permanent family home, this apartment has been transformed into temporary accommodation. Its furniture is minimal, its walls are neutral, and almost every object has been chosen to be easily replaced.","Tenants arrive for a few months, often for work or studies, before moving somewhere else. They unpack only what they need, knowing that their stay has an expiration date.","The apartment offers a place to sleep, but little opportunity to settle. Photographs are rarely hung, furniture remains unchanged, and personal belongings disappear with each departure.","As one tenant leaves, another arrives. The room remains almost identical, regardless of who occupies it."]},
+        senseRecord:{
+          ca:['Cap resident permanent. Cap testimoni recollit.','Diverses persones han passat per aquesta habitació, però poques han tingut el temps o la llibertat de fer-la seva.','Un lloc on estar-se. No un lloc on pertànyer.'],
+          es:['Ningún residente permanente. Ningún testimonio recogido.','Distintas personas han pasado por esta habitación, pero pocas han tenido el tiempo o la libertad de hacerla suya.','Un lugar donde quedarse. No un lugar al que pertenecer.'],
+          en:['No permanent residents. No testimonies recorded.','Different people have passed through this room, but few have had the time or freedom to make it their own.','A place to stay. Not a place to belong.']}},
+      {id:'5-2', pis:[5,2], r:[845,260,1120,345], tipus:'turístic', ocupant:'Barcelona Stay', foto:'img/pis-avui-5-2.jpg',
+        escena:{ca:'El menjador del pis turístic vist des del carrer, a través del vidre.',es:'El comedor del piso turístico visto desde la calle, a través del cristal.',en:'The tourist flat\'s living room seen from the street, through the glass.'},
+        fitxa:{
+          us:{ca:'Allotjament turístic de curta durada',es:'Alojamiento turístico de corta estancia',en:'Short-term tourist accommodation'},
+          empresa:'Barcelona Stay', des:'2019',
+          viu:{ca:'Hostes temporals',es:'Huéspedes temporales',en:'Temporary guests'},
+          estada:{ca:'3–5 nits',es:'3–5 noches',en:'3–5 nights'}},
+        historia:{
+          ca:["El que abans era una llar familiar s'ha convertit en un pis turístic. Els mobles originals, les pertinences personals i el rastre dels antics veïns han desaparegut, substituïts per una decoració neutra pensada per agradar a tothom.","Els visitants arriben amb maletes, passen unes quantes nits descobrint Barcelona i se'n van. Cada sortida va seguida d'una neteja, llençols nets i una nova reserva.","El pis està ocupat bona part de l'any, però ningú no hi viu de veritat. Les seves habitacions s'utilitzen, es fotografien i es valoren, però poques vegades passen a formar part de la història personal de ningú."],
+          es:["Lo que antes era un hogar familiar se ha convertido en un piso turístico. Los muebles originales, las pertenencias personales y el rastro de sus antiguos vecinos han desaparecido, sustituidos por una decoración neutra pensada para gustar a cualquiera.","Los visitantes llegan con maletas, pasan unas noches descubriendo Barcelona y se van. Cada salida va seguida de una limpieza, sábanas limpias y una nueva reserva.","El piso está ocupado buena parte del año, pero nadie vive allí de verdad. Sus habitaciones se usan, se fotografían y se valoran, pero rara vez llegan a formar parte de la historia personal de nadie."],
+          en:["What was once a family home has been converted into a tourist apartment. The original furniture, personal belongings and traces of its former residents have been removed, replaced by neutral decoration designed to appeal to anyone.","Visitors arrive with suitcases, spend a few nights exploring Barcelona and leave. Every departure is followed by cleaning, fresh sheets and a new reservation.","The apartment remains occupied throughout much of the year, yet nobody truly lives there. Its rooms are used, photographed and reviewed, but rarely become part of anyone's personal history."]},
+        senseRecord:{
+          ca:['Cap resident permanent. Cap testimoni recollit.',"Potser centenars de persones hi han dormit, però ningú no en diu casa seva. L'espai està ocupat constantment, però la seva connexió amb la vida quotidiana ha desaparegut.",'Molts visitants. Cap veí. Cap record compartit.'],
+          es:['Ningún residente permanente. Ningún testimonio recogido.','Puede que cientos de personas hayan dormido aquí, pero nadie lo llama hogar. El espacio está ocupado constantemente, pero su conexión con la vida cotidiana ha desaparecido.','Muchos visitantes. Ningún vecino. Ningún recuerdo compartido.'],
+          en:['No permanent residents. No testimonies recorded.','Hundreds of people may have slept here, but none call it home. The space is constantly occupied, yet its connection to everyday life has disappeared.','Many visitors. No neighbours. No shared memories.']}},
+      {id:'4', pis:[4], r:[608,357,1120,443], tipus:'en venda', foto:'img/pis-avui-4.jpg',
+        ocupant:{ca:'En venda — Inversió prèmium',es:'En venta — Inversión premium',en:'For Sale — Premium Investment'},
+        escena:{ca:'El quart pis buit i a mig enderrocar, amb el cartell d\'"En venda" a la finestra.',es:'El cuarto piso vacío y a medio derribar, con el cartel de "En venta" en la ventana.',en:'The empty, half-stripped fourth floor, with the "For sale" sign in the window.'},
+        fitxa:{
+          us:{ca:'Habitatge buit · Inversió immobiliària',es:'Vivienda vacía · Inversión inmobiliaria',en:'Vacant property · Real estate investment'},
+          propietari:{ca:'Societat d\'inversió privada',es:'Sociedad de inversión privada',en:'Private investment company'},
+          estat:{ca:'En venda',es:'En venta',en:'For sale'},
+          des:'2024',
+          preu:{ca:'485.000 €',es:'485.000 €',en:'€485,000'}},
+        historia:{
+          ca:["Abans una llar familiar, el quart pis ara és buit, a l'espera de vendre's al millor postor.","Els seus antics veïns ja han marxat, i el pis ha quedat despullat de gairebé tot el que el feia una llar. S'han enderrocat parets, s'han retirat els mobles i s'han llençat les pertinences personals.","Un cartell a la finestra n'anuncia el futur com a inversió prèmium. L'espai ja no es presenta a través de les vides que va acollir, sinó dels seus metres quadrats, la seva ubicació i la seva rendibilitat potencial.","Ningú no hi viu. Només hi entren agents immobiliaris, inversors i, de tant en tant, algun paleta."],
+          es:["Antes un hogar familiar, el cuarto piso está ahora vacío, a la espera de venderse al mejor postor.","Sus antiguos vecinos ya se han ido, y el piso ha quedado despojado de casi todo lo que lo hacía un hogar. Se han derribado paredes, se han retirado los muebles y se han tirado las pertenencias personales.","Un cartel en la ventana anuncia su futuro como inversión premium. El espacio ya no se presenta a través de las vidas que acogió, sino de sus metros cuadrados, su ubicación y su rentabilidad potencial.","Nadie vive aquí. Solo entran agentes inmobiliarios, inversores y, de vez en cuando, algún obrero."],
+          en:["Once a family home, the fourth floor now stands empty, waiting to be sold to the highest bidder.","Its previous residents have left, and the apartment has been stripped of almost everything that made it a home. Walls have been demolished, furniture removed and personal belongings discarded.","A sign in the window advertises its future as a premium investment. The space is no longer presented through the lives it once sheltered, but through its square metres, location and potential profitability.","No one lives here. No one visits except estate agents, investors and occasional construction workers."]},
+        senseRecord:{
+          ca:['Cap resident actual. Cap testimoni recollit.','Les habitacions que abans acollien converses, sopars familiars i rutines quotidianes ara són buides. El que queda no és una llar, sinó una oportunitat financera.','Abans una llar. Ara un actiu.'],
+          es:['Ningún residente actual. Ningún testimonio recogido.','Las habitaciones que antes acogían conversaciones, cenas familiares y rutinas cotidianas están ahora vacías. Lo que queda no es un hogar, sino una oportunidad financiera.','Antes un hogar. Ahora un activo.'],
+          en:['No current residents. No testimonies recorded.','The rooms that once held conversations, family dinners and everyday routines are now empty. What remains is not a home, but a financial opportunity.','Once a home. Now an asset.']}},
+      {id:'3', pis:[3], r:[608,455,1120,530], tipus:'oficina', ocupant:'Vela Capital', foto:'img/pis-avui-3.jpg',
+        escena:{ca:'Les oficines de Vela Capital vistes des del carrer, amb la sala de reunions de vidre.',es:'Las oficinas de Vela Capital vistas desde la calle, con la sala de reuniones de cristal.',en:'Vela Capital\'s offices seen from the street, with the glass meeting room.'},
+        fitxa:{
+          us:{ca:'Oficines corporatives · Inversió financera',es:'Oficinas corporativas · Inversión financiera',en:'Corporate offices · Financial investment'},
+          empresa:'Vela Capital', des:'2020',
+          treballa:{ca:'Analistes d\'inversió i consultors financers',es:'Analistas de inversión y consultores financieros',en:'Investment analysts and financial consultants'}},
+        historia:{
+          ca:["El tercer pis, abans dividit en habitatges familiars, ara l'ocupa Vela Capital, una empresa d'inversió privada.","Els antics dormitoris i menjadors han estat substituïts per sales de reunions, llocs de treball i mampares de vidre. La distribució original ha desaparegut i queden poques empremtes de les famílies que hi van viure.","Cada dia, els treballadors analitzen immobles, avaluen inversions i discuteixen rendiments financers. Algunes d'aquestes inversions són edificis residencials semblants a aquell on treballen.","L'oficina està ocupada en horari laboral i queda buida a la nit. Els seus treballadors comparteixen un lloc de feina, però gairebé no es relacionen amb els veïns que encara queden a l'edifici."],
+          es:["El tercer piso, antes dividido en viviendas familiares, lo ocupa ahora Vela Capital, una empresa de inversión privada.","Los antiguos dormitorios y salones han sido sustituidos por salas de reuniones, puestos de trabajo y mamparas de cristal. La distribución original ha desaparecido y quedan pocas huellas de las familias que vivieron aquí.","Cada día, los empleados analizan inmuebles, evalúan inversiones y discuten rendimientos financieros. Algunas de estas inversiones son edificios residenciales parecidos a aquel en el que trabajan.","La oficina está ocupada en horario laboral y se queda vacía por la noche. Sus empleados comparten un lugar de trabajo, pero apenas se relacionan con los vecinos que aún quedan en el edificio."],
+          en:["The third floor, once divided into family apartments, is now occupied by Vela Capital, a private investment firm.","Former bedrooms and living rooms have been replaced by meeting rooms, workstations and glass partitions. The original layout has disappeared, leaving few traces of the families who once lived here.","Every day, employees analyse properties, evaluate investments and discuss financial returns. Some of these investments involve residential buildings similar to the one in which they work.","The office is occupied during business hours and remains empty at night. Its employees share a workplace, but rarely interact with the building's remaining residents."]},
+        senseRecord:{
+          ca:['Cap resident permanent. Cap testimoni recollit.',"El pis ja no s'associa a famílies, veïns o vida domèstica quotidiana. La seva història ha estat substituïda per una identitat corporativa.",'Un edifici que abans es valorava per les vides que hi havia a dins. Ara es valora pel que rendeix.'],
+          es:['Ningún residente permanente. Ningún testimonio recogido.','La planta ya no se asocia a familias, vecinos o vida doméstica cotidiana. Su historia ha sido sustituida por una identidad corporativa.','Un edificio que antes se valoraba por las vidas que había dentro. Ahora se valora por lo que rinde.'],
+          en:['No permanent residents. No testimonies recorded.','The floor is no longer associated with families, neighbours or everyday domestic life. Its history has been replaced by a corporate identity.','A building once valued for the lives inside it. Now valued for its returns.']}},
+      {id:'2', pis:[2], r:[608,540,1120,615], tipus:'turístic', camps:'turistic2', ocupant:'Tourist Apartments BCN', foto:'img/pis-avui-2.jpg',
+        escena:{ca:'El dormitori i el menjador del pis turístic, vistos des del carrer.',es:'El dormitorio y el comedor del piso turístico, vistos desde la calle.',en:'The tourist flat\'s bedroom and living room, seen from the street.'},
+        fitxa:{
+          us:{ca:'Allotjament turístic de curta durada',es:'Alojamiento turístico de corta estancia',en:'Short-term tourist accommodation'},
+          empresa:'Tourist Apartments BCN', des:'2023',
+          estada:{ca:'2–4 nits',es:'2–4 noches',en:'2–4 nights'}},
+        historia:{
+          ca:["El que abans era un habitatge familiar s'ha dividit i transformat en allotjament turístic. Les habitacions originals s'han redissenyat per maximitzar l'ocupació i la rendibilitat.","El pis està moblat amb cura, amb colors neutres, decoració idèntica i tot el que un visitant pot necessitar per a una estada curta. Res no pertany a les persones que hi dormen.","Els hostes arriben amb maletes, passen unes quantes nits a Barcelona i se'n van sense conèixer els veïns. Un servei de neteja prepara el pis per a la propera arribada i esborra gairebé tota empremta dels visitants anteriors.","L'espai s'utilitza constantment, però no s'hi creen relacions duradores. El seu valor es mesura en reserves, taxes d'ocupació i preus per nit, i no per les vides que acull."],
+          es:["Lo que antes era una vivienda familiar se ha dividido y transformado en alojamiento turístico. Las habitaciones originales se han rediseñado para maximizar la ocupación y la rentabilidad.","El piso está amueblado con cuidado, con colores neutros, decoración idéntica y todo lo que un visitante puede necesitar para una estancia corta. Nada pertenece a las personas que duermen aquí.","Los huéspedes llegan con maletas, pasan unas noches en Barcelona y se van sin conocer a sus vecinos. Un servicio de limpieza prepara el piso para la siguiente llegada y borra casi toda huella de los visitantes anteriores.","El espacio se usa constantemente, pero en él no se forman relaciones duraderas. Su valor se mide en reservas, tasas de ocupación y precios por noche, y no por las vidas que acoge."],
+          en:["What was once a family residence has been divided and transformed into tourist accommodation. The original rooms have been redesigned to maximise occupancy and profitability.","The apartment is carefully furnished, with neutral colours, identical decorations and everything a visitor might need for a short stay. Nothing belongs to the people who sleep here.","Guests arrive with suitcases, spend a few nights in Barcelona and leave without knowing their neighbours. A cleaning service prepares the apartment for the next arrival, removing almost every trace of the previous visitors.","The space is constantly used, but no lasting relationships are formed within it. Its value is measured through bookings, occupancy rates and nightly prices rather than the lives it shelters."]},
+        senseRecord:{
+          ca:['Cap resident permanent. Cap testimoni recollit.',"Innombrables visitants han passat per aquestes habitacions. Els seus noms apareixen als registres de reserves, però les seves històries no deixen cap rastre a l'edifici.",'Cada nit ocupat. Ningú no hi pertany.'],
+          es:['Ningún residente permanente. Ningún testimonio recogido.','Innumerables visitantes han pasado por estas habitaciones. Sus nombres aparecen en los registros de reservas, pero sus historias no dejan rastro en el edificio.','Cada noche ocupado. Nadie pertenece a él.'],
+          en:['No permanent residents. No testimonies recorded.','Countless visitors have passed through these rooms. Their names appear in reservation records, but their stories leave no trace in the building.','Every night occupied. No one belongs.']}},
+      {id:'1', pis:[1], r:[608,627,1120,705], tipus:'buit', camps:'obres', foto:'img/pis-avui-1.jpg',
+        ocupant:{ca:'Habitatge en obres',es:'Vivienda en obras',en:'Property Under Renovation'},
+        escena:{ca:'El primer pis en obres: un sofà tapat amb plàstic, materials apilats i una sola bombeta encesa.',es:'El primer piso en obras: un sofá tapado con plástico, materiales apilados y una sola bombilla encendida.',en:'The first floor under renovation: a sofa under plastic, stacked materials and a single bare bulb.'},
+        fitxa:{
+          us:{ca:'Habitatge residencial en reforma',es:'Vivienda residencial en reforma',en:'Residential property under renovation'},
+          propietari:{ca:'Inversor immobiliari privat',es:'Inversor inmobiliario privado',en:'Private real estate investor'},
+          estat:{ca:'En obres',es:'En obras',en:'Under construction'},
+          des:'2025',
+          futur:{ca:'Pisos de luxe',es:'Pisos de lujo',en:'Luxury apartments'}},
+        historia:{
+          ca:["Abans una llar familiar, aquest pis viu ara una transformació completa. S'han retirat els mobles, s'han enderrocat parets i les habitacions originals han perdut la seva funció.","L'immoble el va comprar un inversor privat amb la intenció de reformar-lo i dividir l'espai en unitats més petites i més rendibles.","De moment, el pis és buit. Els materials d'obra han substituït les pertinences personals, i els sons de la vida quotidiana han deixat pas al soroll ocasional de trepants i enderrocs.","La reforma promet un nou començament, però no s'està conservant res dels antics veïns. El passat del pis desapareix sota parets, terres i acabats nous."],
+          es:["Antes un hogar familiar, este piso vive ahora una transformación completa. Se han retirado los muebles, se han derribado paredes y las habitaciones originales han perdido su función.","El inmueble lo compró un inversor privado con la intención de reformarlo y dividir el espacio en unidades más pequeñas y más rentables.","Por ahora, el piso está vacío. Los materiales de obra han sustituido a las pertenencias personales, y los sonidos de la vida cotidiana han dado paso al ruido ocasional de taladros y derribos.","La reforma promete un nuevo comienzo, pero no se está conservando nada de los antiguos vecinos. El pasado del piso desaparece bajo paredes, suelos y acabados nuevos."],
+          en:["Once a family home, this apartment is now undergoing a complete transformation. Its furniture has been removed, walls demolished and the original rooms stripped of their purpose.","The property was acquired by a private investor with plans to renovate and divide the space into smaller, more profitable units.","For now, the apartment remains empty. Construction materials have replaced personal belongings, and the sounds of everyday life have given way to occasional drilling and demolition.","The renovation promises a new beginning, but nothing of the previous residents is being preserved. The apartment's past is disappearing beneath new walls, floors and finishes."]},
+        senseRecord:{
+          ca:['Cap resident actual. Cap testimoni recollit.','No hi ha fotografies a les parets, ni mobles abandonats, ni cap rastre visible de les persones que un dia en van dir casa seva.'],
+          es:['Ningún residente actual. Ningún testimonio recogido.','No hay fotografías en las paredes, ni muebles abandonados, ni ningún rastro visible de las personas que un día lo llamaron su casa.'],
+          en:['No current residents. No testimonies recorded.','There are no photographs on the walls, no furniture left behind and no visible evidence of the people who once called this place home.']}},
       {id:'garatge', nom:{ca:'Garatge',es:'Garaje',en:'Garage'}, r:[625,722,725,890], tipus:'botiga', escena:{ca:'Una persiana tancada.',es:'Una persiana cerrada.',en:'A closed shutter.'}},
       {id:'vestibul', nom:{ca:'Vestíbul',es:'Vestíbulo',en:'Lobby'}, r:[768,722,868,890], tipus:'botiga', escena:{ca:'Un vestíbul de vidre i una porta de fusta nova.',es:'Un vestíbulo de cristal y una puerta de madera nueva.',en:'A glass lobby and a new wooden door.'}},
       {id:'local', nom:{ca:'Local',es:'Local',en:'Shop unit'}, r:[920,722,1120,890], tipus:'botiga', escena:{ca:'Una altra persiana tancada.',es:'Otra persiana cerrada.',en:'Another closed shutter.'}}
     ]}
 ];
+/* ---------- FOTOS D'ARXIU ja col·locades (src + descripció de la foto real) ---------- */
+{
+  const c2 = FASES.find(f => f.id === '1980').escenes;
+  const put = (slot, src, ca, es, en) => Object.assign(slot, {src, d:{ca, es, en}});
+  put(c2[0].fotos[0], 'img/arxiu-mercat-mossos.jpg', 'Mossos de mercat carregant caixes de fruita i verdura.', 'Mozos de mercado cargando cajas de fruta y verdura.', 'Market porters loading crates of fruit and vegetables.');
+  put(c2[0].fotos[1], 'img/arxiu-parada-fruita.jpg', 'Una parada de fruita plena de veïnes.', 'Un puesto de fruta lleno de vecinas.', 'A fruit stall crowded with neighbours.');
+  put(c2[0].fotos[2], 'img/arxiu-nens-futbol.jpg', 'Nens jugant a futbol davant d\'un bloc de pisos.', 'Niños jugando al fútbol delante de un bloque de pisos.', 'Children playing football in front of a block of flats.');
+  put(c2[0].fotos[3], 'img/arxiu-veins-paret.jpg', 'Veïns pintant reivindicacions en una paret del barri.', 'Vecinos pintando reivindicaciones en una pared del barrio.', 'Neighbours painting demands on a wall in the neighbourhood.');
+  put(c2[1].fotos[0], 'img/arxiu-placa-80.jpg', 'Una plaça del barri amb gronxadors i cotxes de l\'època.', 'Una plaza del barrio con columpios y coches de la época.', 'A neighbourhood square with a playground and cars of the time.');
+  put(c2[1].fotos[1], 'img/arxiu-platja-torres.jpg', 'El front marítim transformat: platja, palmeres i torres noves.', 'El frente marítimo transformado: playa, palmeras y torres nuevas.', 'The transformed waterfront: beach, palm trees and new towers.');
+  put(c2[1].fotos[2], 'img/arxiu-obres-rotonda.jpg', 'Obres al front marítim: grues, terra remoguda i una rotonda nova.', 'Obras en el frente marítimo: grúas, tierra removida y una rotonda nueva.', 'Works on the waterfront: cranes, churned earth and a new roundabout.');
+  const R = (slot, src, ca, es, en, pos) => Object.assign(slot, {k:'recon', src, pos, d:{ca, es, en}});
+  R(c2[2].parells[0][1], 'img/recon-cafeteria.jpg', 'El mateix tipus de local, avui: una cafeteria d\'especialitat.', 'El mismo tipo de local, hoy: una cafetería de especialidad.', 'The same kind of shop today: a specialty coffee bar.', '50% 40%');
+  R(c2[2].parells[1][0], 'img/recon-es-lloga.jpg', 'Un cartell antic de «Se alquila»: pis de 4 habitacions, 2.500 pessetes al mes.', 'Un cartel antiguo de «Se alquila»: piso de 4 habitaciones, 2.500 pesetas al mes.', 'An old "For rent" sign: 4-room flat, 2,500 pesetas a month.', '50% 50%');
+  R(c2[2].parells[1][1], 'img/recon-anunci-temporada.jpg', 'Anunci fictici d\'un portal immobiliari: pis de temporada reformat a l\'Eixample, 2.450 € al mes.', 'Anuncio ficticio de un portal inmobiliario: piso de temporada reformado en el Eixample, 2.450 € al mes.', 'A fictional property-portal listing: renovated seasonal flat in the Eixample, €2,450 a month.', '0% 0%');
+  R(c2[2].retrat, 'img/recon-veina.jpg', 'Una veïna de tota la vida davant del portal del seu edifici.', 'Una vecina de toda la vida delante del portal de su edificio.', 'A long-time resident in front of her building\'s doorway.', '60% 30%');
+  const c4 = FASES.find(f => f.id === '2008').escenes;
+  Object.assign(c4[1].turistic, {src:'img/recon-techfinder-16x9.jpg', d:{ca:'L\'oficina de TechFinder al 6è, avui.', es:'La oficina de TechFinder en el 6º, hoy.', en:'The TechFinder office on floor 6, today.'}});
+  Object.assign(c4[1], {etiqR:{ca:'6è · avui', es:'6º · hoy', en:'Floor 6 · today'}, motR:{ca:'On es treballa', es:'Donde se trabaja', en:'Worked in'}});
+  put(c4[0].fotos[0], 'img/arxiu-obres-forum.jpg', 'Excavadores, grues i xemeneies: la ciutat en obres.', 'Excavadoras, grúas y chimeneas: la ciudad en obras.', 'Excavators, cranes and chimneys: the city under construction.');
+  Object.assign(c4[0].fotos[1], {k:'recon', src:'img/recon-hipoteca.jpg', pos:'55% 60%', d:{ca:'Documents d\'una hipoteca sobre la taula de la cuina.', es:'Documentos de una hipoteca sobre la mesa de la cocina.', en:'Mortgage documents on the kitchen table.'}});
+  Object.assign(c4[0].fotos[2], {k:'recon', src:'img/recon-aparador.jpg', d:{ca:'L\'aparador d\'una immobiliària: «Compra ara», «Finançament 100%».', es:'El escaparate de una inmobiliaria: «Compra ara», «Financiación 100%».', en:'An estate agent\'s window: "Buy now", "100% financing".'}});
+  c4[0].fotos[3] = Object.assign(c4[0].fotos[3], {k:'photo', src:'img/foto-casa-orsola.jpg', pos:'50% 80%', d:{ca:'Una veïna al balcó, amb pancartes de «Casa Orsola resisteix».', es:'Una vecina en el balcón, con pancartas de «Casa Orsola resisteix».', en:'A resident on her balcony, with "Casa Orsola resisteix" banners.'}});
+  put(c2[1].fotos[3], 'img/arxiu-es-ven.jpg', 'Cartells de «Se vende» i «Se alquila» penjats d\'una reixa.', 'Carteles de «Se vende» y «Se alquila» colgados de una reja.', '"For sale" and "For rent" signs hanging from a gate.');
+  put(c2[2].parells[0][0], 'img/arxiu-cocineria.jpg', 'Una cocineria de mercat amb el botiguer darrere el taulell.', 'Una cocinería de mercado con el tendero tras el mostrador.', 'A market food stall with the shopkeeper behind the counter.');
+}
 /* ============================================= */
 
 const app = document.getElementById('app'), tg = document.getElementById('toggle');
@@ -311,45 +849,256 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;
 function parse(){
   const h = location.hash.slice(1); let m;
   if (m = h.match(/^(facana|seccio)-(.+)$/)) { const i = FASES.findIndex(f => f.id === m[2]); if (i >= 0) return {fase:i, vista:m[1]}; }
-  if (m = h.match(/^pis-([^-]+)-(.+)$/)) { const i = FASES.findIndex(f => f.id === m[1]); if (i >= 0 && FASES[i].pisos.some(p => p.id === m[2])) return {fase:i, vista:'seccio', pis:m[2]}; }
+  if (m = h.match(/^pis-([^-]+)-(.+)$/)) { const i = FASES.findIndex(f => f.id === m[1]); if (i >= 0 && FASES[i].pisos.some(p => p.id === m[2] && p.tipus !== 'botiga')) return {fase:i, vista:'seccio', pis:m[2]}; }
   return {fase:0, vista:'facana'};
 }
 const go = h => { if (location.hash.slice(1) === h) render(); else location.hash = h; };
 
 function timeline(){
   const f = FASES[S.fase]; let d = '';
-  for (let y = 1960, k = 0; y <= 2020; y += 10, k++) d += `<div class="dec ${k%2?'odd':''} ${FASES.some(x=>x.any===y)?'hide-n':''}" style="left:${pct(y)}%"><span>${y}</span></div>`;
-  const st = FASES.map((x,i) => `<button class="stop" data-i="${i}" style="left:${pct(x.any)}%" aria-current="${i===S.fase}" aria-label="${esc(L(x.etiqueta))}: ${esc(L(x.titol))}"><i></i><span>${esc(L(x.etiqueta))}</span></button>`).join('');
-  return `<nav class="timeline" aria-label="${t().tl}"><div class="track"><div class="rail"></div><div class="fill" style="width:${pct(f.any)}%"></div>${d}${st}</div></nav>`;
+  const rg = '';
+  const st = FASES.map((x,i) => `<button class="stop" data-i="${i}" style="left:${pct(x.any)}%" aria-current="${i===S.fase}" aria-label="${esc(L(x.etiqueta))}: ${esc(L(x.capitol))}"><i></i><span class="lg">${esc(L(x.etiqueta))}</span><span class="sh">${esc(L(x.curt) || L(x.etiqueta))}</span></button>`).join('');
+  return `<nav class="timeline" aria-label="${t().tl}"><div class="track"><div class="rail"></div>${rg}<div class="fill" style="width:${pct(f.any)}%"></div>${d}${st}</div></nav>`;
 }
 
 function edifici(){
-  const f = FASES[S.fase], sec = S.vista === 'seccio', [W,H] = f.mida;
-  const hs = sec ? f.pisos.map(p => { const [x1,y1,x2,y2] = p.r, who = L(p.familia) || L(p.ocupant);
+  const f = FASES[S.fase], sec = S.vista === 'seccio', [W,H] = f.mida, src = sec ? f.seccio : f.facana;
+  const hs = sec && src ? f.pisos.filter(p => p.tipus !== 'botiga').map(p => { const [x1,y1,x2,y2] = p.r, who = L(p.familia) || L(p.ocupant);
     return `<button class="hs" data-p="${p.id}" style="left:${x1/W*100}%;top:${y1/H*100}%;width:${(x2-x1)/W*100}%;height:${(y2-y1)/H*100}%" aria-label="${t().enter} ${esc(nom(p))}"><b>${esc(nom(p))}${who ? ' · '+esc(who) : ''}</b></button>`; }).join('') : '';
-  app.innerHTML = `<section class="stage"><div class="frame out" id="fr"><img src="${sec ? f.seccio : f.facana}" alt="${sec ? t().secAlt : t().facAlt}, ${esc(L(f.etiqueta))}">${hs}</div></section>
-    <section class="info"><div class="t"><span class="yr">${esc(L(f.etiqueta))}</span><h2>${esc(L(f.titol))}</h2><p>${esc(L(f.text))}</p></div>
+  const pic = src ? `<img src="${src}" alt="${sec ? t().secAlt : t().facAlt}, ${esc(L(f.etiqueta))}">` : slot(sec ? f.phSeccio : f.phFacana, 'phb', `aspect-ratio:${W}/${H}`);
+  app.innerHTML = `<section class="stage"><div class="frame out" id="fr">${pic}${hs}</div></section>
+    <section class="info"><div class="t"><span class="yr">${esc(L(f.etiqueta))}${f.capitol ? ` · <span class="cap">${esc(L(f.capitol))}</span>` : ''}</span><h2>${esc(L(f.titol))}</h2>${L(f.text) ? `<p>${esc(L(f.text))}</p>` : ''}</div>
     <span class="hint">${sec ? t().hintSec : t().hintFac}</span></section>${timeline()}`;
   const fr = document.getElementById('fr'), img = fr.querySelector('img');
   const show = () => requestAnimationFrame(() => fr.classList.remove('out'));
-  img.complete ? show() : img.addEventListener('load', show);
+  !img || img.complete ? show() : img.addEventListener('load', show);
   fr.querySelectorAll('.hs').forEach(b => b.onclick = () => go(`pis-${f.id}-${b.dataset.p}`));
-  app.querySelectorAll('.stop').forEach(b => b.onclick = () => go(`${S.vista}-${FASES[+b.dataset.i].id}`));
+  bindStops();
+  extras(f, sec);
+}
+
+/* ================= AFEGITS: fils de memòria · arrossegar el temps ================= */
+const T3 = {
+  ca:{memBtn:'Qui recorda qui?', memOff:'Amaga els records', drag:'Arrossega el temps', broken:'fil trencat',
+      memTxt:{'1960':"Cada línia va de qui recorda fins al pis que recorda. La memòria de l'escala la guarden els mateixos veïns.",
+           '2000':"Els records ja arriben de fora: fills i antics veïns que ja no hi viuen. Les línies blanques són els records de 1960 que s'han perdut.",
+           'avui':'Ningú no recorda ningú. Només queden les línies blanques: records que ja no té ningú.'},
+      none:'Ningú no recorda aquests pisos'},
+  es:{memBtn:'¿Quién recuerda a quién?', memOff:'Oculta los recuerdos', drag:'Arrastra el tiempo', broken:'hilo roto',
+      memTxt:{'1960':'Cada línea va de quien recuerda al piso que recuerda. La memoria de la escalera la guardan los propios vecinos.',
+           '2000':'Los recuerdos ya llegan de fuera: hijos y antiguos vecinos que ya no viven aquí. Las líneas blancas son los recuerdos de 1960 que se han perdido.',
+           'avui':'Nadie recuerda a nadie. Solo quedan las líneas blancas: recuerdos que ya no tiene nadie.'},
+      none:'Nadie recuerda estos pisos'},
+  en:{memBtn:'Who remembers whom?', memOff:'Hide the memories', drag:'Drag through time', broken:'broken thread',
+      memTxt:{'1960':'Each line runs from the person who remembers to the flat they remember. The building\'s memory is kept by its own neighbours.',
+           '2000':'Memories now come from outside: children and former neighbours who no longer live here. The white lines are the memories of 1960 that have been lost.',
+           'avui':'No one remembers anyone. Only the white lines remain: memories nobody holds any more.'},
+      none:'No one remembers these flats'}
+};
+for (const k in T3) Object.assign(T[k], T3[k]);
+
+/* [qui recorda (pis o 'fora'), pis recordat, nom] */
+const FILS = {
+  '1960':[['5-2','5-1','Núria Puig'],['4-2','4-1','María Martínez'],['1-1','3-2','Montserrat Martí'],['1-2','2-1','Teresa Berenguer'],['3-1','2-2','Isabel Fernández'],['1-2','1-1','Teresa Berenguer']],
+  '2000':[['fora','5',{ca:'La seva filla',es:'Su hija',en:'Her daughter'}],['fora','4','Laura Riera'],['fora','3',{ca:'Una antiga veïna',es:'Una antigua vecina',en:'A former neighbour'}],['fora','2',{ca:'Una antiga veïna',es:'Una antigua vecina',en:'A former neighbour'}],['fora','1',{ca:'Un antic veí',es:'Un antiguo vecino',en:'A former neighbour'}]],
+  'avui':[]
+};
+const X = { mem:false };
+try { X.mem = localStorage.getItem('escala-fils') === '1'; } catch(e) {}
+const centre = (f, id) => { const p = f.pisos.find(q => q.id === id); if (!p) return null; const [a,b,c,d] = p.r; return [(a+c)/2/f.mida[0]*100, (b+d)/2/f.mida[1]*100]; };
+const curveD = (a, b) => { const dx = b[0]-a[0], dy = b[1]-a[1], len = Math.hypot(dx, dy*1.78) || 1, k = Math.min(9, len*.3);
+  const mx = (a[0]+b[0])/2 - dy*1.78/len*k, my = (a[1]+b[1])/2 + dx/len*k*1.78*(Math.abs(dy) < .5 ? -1 : 1); return `M${a[0]},${a[1]} Q${mx},${my} ${b[0]},${b[1]}`; };
+
+function filsHTML(f){
+  const g60 = FASES.find(x => x.id === '1960'), own = FILS[f.id] || [];
+  let svg = '', chips = '';
+  if (f.id !== '1960') FILS['1960'].forEach(([x,y]) => { const a = centre(g60,x), b = centre(g60,y); if (!a || !b) return;
+    const m = [(a[0]+b[0])/2, (a[1]+b[1])/2];
+    svg += `<path class="g" d="${curveD(a,[a[0]+(m[0]-a[0])*.6, a[1]+(m[1]-a[1])*.6])}"/><path class="g" d="${curveD(b,[b[0]+(m[0]-b[0])*.6, b[1]+(m[1]-b[1])*.6])}"/>`; });
+  const seen = new Set();
+  own.forEach(([x,y,nm], i) => { const b = centre(f,y); if (!b) return;
+    const out = x === 'fora', a = out ? [i % 2 ? 99 : 1, b[1]] : centre(f,x); if (!a) return;
+    svg += `<path class="l ${out ? 'o' : ''}" data-to="${y}" data-from="${x}" d="${curveD(a,b)}" style="--i:${i}"/><circle class="t" data-to="${y}" cx="${b[0]}" cy="${b[1]}" r=".9" style="--i:${i}"/>`;
+    const key = out ? 'fora'+i : x;
+    if (!seen.has(key)) { seen.add(key);
+      chips += `<span class="chip ${out ? (i % 2 ? 'r' : 'lft') : ''}" data-from="${x}" data-to="${y}" style="left:${a[0]}%;top:${a[1]}%;--i:${i}">${esc(L(nm))}</span>`; } });
+  if (!own.length) chips += `<span class="chip none">${esc(t().none)}</span>`;
+  return `<svg class="fils" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${svg}</svg><div class="chips" aria-hidden="true">${chips}</div>`;
+}
+const SECS = () => FASES.filter(x => x.seccio && x.tipus !== 'assaig');
+
+function extras(f, sec){
+  if (!sec || !f.seccio) return;
+  const fr = document.getElementById('fr'), info = app.querySelector('.info');
+  fr.insertAdjacentHTML('beforeend', filsHTML(f));
+  const bar = document.createElement('div'); bar.className = 'xbar';
+  bar.innerHTML = `<button class="xb" id="xmem"></button><p class="xmem">${esc(t().memTxt[f.id] || '')}</p>`;
+  info.after(bar);
+  const setMem = () => { fr.classList.toggle('memon', X.mem); bar.classList.toggle('memon', X.mem);
+    const b = bar.querySelector('#xmem'); b.setAttribute('aria-pressed', X.mem); b.textContent = X.mem ? t().memOff : t().memBtn; };
+  bar.querySelector('#xmem').onclick = () => { X.mem = !X.mem; try { localStorage.setItem('escala-fils', X.mem ? '1' : '0'); } catch(e) {} setMem(); };
+  setMem();
+  /* en passar per un pis, només es veu el seu fil */
+  const focus = id => { fr.classList.toggle('mfocus', !!id);
+    fr.querySelectorAll('.fils .l,.fils .t,.chip').forEach(n => n.classList.toggle('on', !!id && (n.dataset.to === id || n.dataset.from === id))); };
+  fr.querySelectorAll('.hs').forEach(h => { h.addEventListener('mouseenter', () => focus(h.dataset.p)); h.addEventListener('mouseleave', () => focus(null));
+    h.addEventListener('focus', () => focus(h.dataset.p)); h.addEventListener('blur', () => focus(null)); });
+  /* arrossegar el temps */
+  const secs = SECS(), k0 = secs.indexOf(f);
+  fr.insertAdjacentHTML('beforeend', secs.map((x,k) => `<img class="tl-l" data-k="${k}" src="${x.seccio}" alt="" aria-hidden="true">`).join('') +
+    `<label class="tdrag"><span>${secs.map(x => `<i>${esc(L(x.etiqueta))}</i>`).join('')}</span><input type="range" min="0" max="${secs.length-1}" step="0.01" value="${k0}" aria-label="${t().drag}"></label>`);
+  const rng = fr.querySelector('.tdrag input'), lays = fr.querySelectorAll('.tl-l');
+  const paint = v => { lays.forEach(l => l.style.opacity = Math.max(0, 1 - Math.abs(v - +l.dataset.k))); fr.classList.toggle('scrubbing', Math.abs(v - k0) > .02); };
+  rng.oninput = () => paint(+rng.value);
+  const settle = () => { const k = Math.round(+rng.value); if (k !== k0) go(`seccio-${secs[k].id}`); else { rng.value = k0; paint(k0); } };
+  rng.onchange = settle; rng.onpointerup = settle;
+  paint(k0);
+}
+
+
+/* ================= CAPÍTOLS ASSAIG ================= */
+const T2 = {
+  ca:{todo:'Foto pendent', kinds:{archive:"Fotografia d'arxiu",recon:'Reconstrucció amb IA',photo:'Fotografia'}, scroll:'Baixa per veure el capítol',
+      next:'Capítol següent', enterB:"Entra a l'edifici", before:'Abans', after:'Després',
+      crash:'Esclat', why:"Què va passar entre una imatge i l'altra", capPreu:"El cost de l'habitatge creix de pressa i els ingressos dels veïns, molt a poc a poc. L'espai que s'obre entre les dues línies és el que acaba expulsant la gent del barri.", capBub:"Els preus pugen sense aturador fins que la bombolla esclata: les famílies endeutades perden la casa i molts pisos es queden buits.", illus:"Forma il·lustrativa, no són dades. Cal substituir-la per xifres verificades abans d'afegir-hi números.",
+      costs:"Cost de l'habitatge", incomes:'Ingressos dels veïns', boom:'Boom', lived:'On es viu', stayed:"On s'allotja", today:'avui',
+      still:'Llars on encara hi viuen els seus veïns', lnote:'Il·lustració: anunci fictici construït a partir de la fitxa del 4t 2a.', phImg:'Imatge pendent',
+      lc:{t:"Oportunitat d'inversió exclusiva", ref:'Referència', occ:'Ocupació màxima', occV:'6 hostes', sup:'Superfície', supV:'68 m²', desc:'Descripció',
+          descV:'Pis lluminós i totalment reformat, amb balcó, en una zona cèntrica amb alta demanda turística.', us:'Ús', usA:'Una llar', usB:'Inversió · alta rendibilitat'}},
+  es:{todo:'Foto pendiente', kinds:{archive:'Fotografía de archivo',recon:'Reconstrucción con IA',photo:'Fotografía'}, scroll:'Desliza para ver el capítulo',
+      next:'Capítulo siguiente', enterB:'Entra en el edificio', before:'Antes', after:'Después',
+      crash:'Estallido', why:'Qué pasó entre una imagen y otra', capPreu:'El coste de la vivienda crece deprisa y los ingresos de los vecinos, muy despacio. El espacio que se abre entre las dos líneas es lo que acaba expulsando a la gente del barrio.', capBub:'Los precios suben sin freno hasta que la burbuja estalla: las familias endeudadas pierden su casa y muchos pisos se quedan vacíos.', illus:'Forma ilustrativa, no son datos. Hay que sustituirla por cifras verificadas antes de añadir números.',
+      costs:'Coste de la vivienda', incomes:'Ingresos de los vecinos', boom:'Boom', lived:'Donde se vive', stayed:'Donde se aloja', today:'hoy',
+      still:'Hogares donde aún viven sus vecinos', lnote:'Ilustración: anuncio ficticio construido a partir de la ficha del 4º 2ª.', phImg:'Imagen pendiente',
+      lc:{t:'Oportunidad de inversión exclusiva', ref:'Referencia', occ:'Ocupación máxima', occV:'6 huéspedes', sup:'Superficie', supV:'68 m²', desc:'Descripción',
+          descV:'Piso luminoso y totalmente reformado, con balcón, en una zona céntrica con alta demanda turística.', us:'Uso', usA:'Un hogar', usB:'Inversión · alta rentabilidad'}},
+  en:{todo:'Photo to add', kinds:{archive:'Archival photograph',recon:'AI reconstruction',photo:'Photograph'}, scroll:'Scroll to read the chapter',
+      next:'Next chapter', enterB:'Enter the building', before:'Before', after:'After',
+      crash:'Crash', why:'What happened in between', capPreu:"Housing costs rise fast while residents' incomes barely move. The gap that opens between the two lines is what ends up pushing people out of the neighbourhood.", capBub:'Prices climb without pause until the bubble bursts: indebted families lose their homes and many flats are left empty.', illus:'Illustrative shape, not data. Replace with verified figures before adding any numbers.',
+      costs:'Housing costs', incomes:"Residents' incomes", boom:'Boom', lived:'Lived in', stayed:'Stayed in', today:'today',
+      still:'Homes still lived in by their neighbours', lnote:'Illustration: a fictional listing built from the record of the 4th floor, door 2.', phImg:'Image to add',
+      lc:{t:'Exclusive investment opportunity', ref:'Property ID', occ:'Max. occupancy', occV:'6 guests', sup:'Surface', supV:'68 m²', desc:'Description',
+          descV:'Bright, fully renovated flat with balcony, in a central area with high tourist demand.', us:'Use', usA:'A home', usB:'Investment · high yield'}}
+};
+for (const k in T2) Object.assign(T[k], T2[k]);
+const clamp = (v,a=0,b=1) => Math.max(a, Math.min(b, v));
+const capOf = f => L(f.capitol);
+
+function slot(s, cls='', style=''){
+  if (!s) return '';
+  const kd = t().kinds[s.k] || '';
+  return s.src
+    ? `<figure class="pimg ${cls}" style="${style}"><img src="${esc(s.src)}" alt="${esc(L(s.d))}" loading="lazy"${s.pos ? ` style="object-position:${s.pos}"` : ''}><figcaption>${kd}${s.credit ? ' · '+esc(L(s.credit)) : ''}</figcaption></figure>`
+    : `<div class="ph ${cls}" style="${style}" role="img" aria-label="${esc(L(s.d))}"><span class="k">${t().todo} · ${kd}</span><p>${esc(L(s.d))}</p></div>`;
+}
+const txt = (e, cls='') => `<div class="txt reveal ${cls}"><h3 class="stmt">${esc(L(e.frase))}</h3><p class="sup">${esc(L(e.text))}</p></div>`;
+function cropBg(f, r){
+  const [W,H] = f.mida, [x1,y1,x2,y2] = r, w = x2-x1, h = y2-y1;
+  return `background-image:url(${f.seccio});background-size:${W/w*100}% ${H/h*100}%;background-position:${x1/(W-w)*100}% ${y1/(H-h)*100}%`;
+}
+const chart = (paths, labels, cls='', cap='') => `<figure class="chart ${cls}" data-scrub="in"><div class="cv"><div class="draw"><svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true">${paths}</svg></div>${labels}</div><figcaption>${cap || t().illus}</figcaption></figure>`;
+
+const SC = {
+  collage: e => `<section class="scene" style="--sat:${e.sat||1}">${txt(e)}<div class="collage">${e.fotos.map((s,i) => slot(s,'c'+i)).join('')}</div></section>`,
+  bombolla: e => `<section class="scene" style="--sat:${e.sat||1}">${txt(e)}<div class="collage">${e.fotos.map((s,i) => slot(s,'c'+i)).join('')}</div>
+    ${chart('<path class="ln cost" pathLength="1" d="M0,56 C22,55 40,48 52,32 C58,22 61,9 64,6 L66,6 C68,24 70,44 76,50 C84,54 92,53 100,53"/>',
+      `<span class="lb" style="left:57%;top:calc(10% - 30px)">${t().boom}</span><span class="lb" style="left:69%;top:56%">${t().crash}</span>`, 'bub', t().capBub)}</section>`,
+  scrub: e => `<section class="scrub" data-scrub="sticky" style="height:280vh;--sat:${e.sat||1}"><div class="stick">
+    <div class="stagex"><div class="lay">${slot(e.fotos[0])}<span class="tag">${t().before}</span></div><div class="lay wipe">${slot(e.fotos[1])}<span class="tag">${t().after}</span></div>
+      <div class="card cc">${slot(e.fotos[2])}</div><div class="card cd">${slot(e.fotos[3])}</div></div>
+    <div class="txt"><h3 class="stmt">${esc(L(e.frase))}</h3><p class="sup">${esc(L(e.text))}</p></div></div></section>`,
+  preu: e => `<section class="scene">${txt(e)}
+    <div class="pairs">${e.parells.map(([a,b]) => `<div class="cmp" style="--x:50%"><div class="lay">${slot(a)}</div><div class="lay aft">${slot(b)}</div>
+      <span class="tag l">${t().before}</span><span class="tag r">${t().after}</span><i class="handle"></i>
+      <input type="range" min="0" max="100" value="50" aria-label="${t().before} / ${t().after}"></div>`).join('')}</div>
+    <div class="pair2">${slot(e.retrat)}${chart('<path class="ln cost" pathLength="1" d="M0,52 C30,49 55,34 100,6"/><path class="ln inc" pathLength="1" d="M0,52 C40,50 70,47 100,43"/>',
+      `<span class="lb" style="right:0;top:calc(10% - 28px)">${t().costs}</span><span class="lb" style="right:0;top:calc(72% + 4px)">${t().incomes}</span>`, '', t().capPreu)}</div></section>`,
+  divisio: e => `<section class="scene" style="--sat:${e.sat||1}">${txt(e,'center')}
+    <div class="split"><figure>${slot(e.casa)}<figcaption><b>${t().floor(5,1)} · 1960</b><span>${t().lived}</span></figcaption></figure>
+    <figure class="r">${slot(e.turistic)}<figcaption><b>${e.etiqR ? esc(L(e.etiqR)) : t().floor(5,1) + ' · ' + t().today}</b><span>${e.motR ? esc(L(e.motR)) : t().stayed}</span></figcaption></figure></div></section>`,
+  anunci: e => {
+    const f60 = FASES.find(f => f.id === '1960'), fA = FASES.find(f => f.id === 'avui'), p = f60.pisos.find(x => x.id === '4-2'), lc = t().lc;
+    const first = s => { s = String(s||''); const i = s.indexOf('. '); return i > 0 ? s.slice(0, i+1) : s; };
+    const hist = p.historia ? (p.historia[S.lang] || p.historia.ca) : [''];
+    const rows = [
+      [t().c.familia, L(p.familia), lc.ref, 'BCN-282-04'],
+      [t().c.membres, L(p.fitxa.membres), lc.occ, lc.occV],
+      [t().mem, '«'+first(L(p.record))+'»', lc.sup, lc.supV],
+      [t().story, first(hist[0]), lc.desc, lc.descV],
+      [lc.us, lc.usA, lc.us, lc.usB]];
+    return `<section class="scene" style="padding-bottom:0">${txt(e)}</section>
+    <section class="scrub" data-scrub="sticky" data-fx="anunci" style="height:320vh"><div class="stick lst">
+      <div class="lpic"><div class="lay"><img src="${p.foto}" alt="${esc(L(p.escena))}"></div><div class="crop" style="${cropBg(fA,[600,250,1128,547])}"></div></div>
+      <div class="lcard"><h3 class="fl"><span class="a">${esc(L(p.familia))}</span><span class="b">${esc(lc.t)}</span></h3>
+        <dl>${rows.map(r => `<div class="row"><dt class="fl"><span class="a">${esc(r[0])}</span><span class="b">${esc(r[2])}</span></dt><dd class="fl"><span class="a">${esc(r[1])}</span><span class="b">${esc(r[3])}</span></dd></div>`).join('')}</dl>
+        <p class="note">${t().lnote}</p></div></div></section>`;
+  },
+  apagar: e => {
+    const f60 = FASES.find(f => f.id === '1960'), [W,H] = f60.mida;
+    const ord = ['bodega','1-2','5-1','ferreteria','2-2','3-2','garatge','1-1','4-1','2-1','porteria','3-1','5-2','4-2'];
+    const lits = ord.map(id => f60.pisos.find(p => p.id === id)).filter(Boolean).map(p => { const [x1,y1,x2,y2] = p.r;
+      return `<span class="lit" data-v="${p.tipus==='veí'?1:0}" style="left:${x1/W*100}%;top:${y1/H*100}%;width:${(x2-x1)/W*100}%;height:${(y2-y1)/H*100}%">${p.familia ? `<b>${esc(L(p.familia))}</b>` : ''}</span>`; }).join('');
+    const nv = f60.pisos.filter(p => p.tipus === 'veí').length;
+    return `<section class="scrub" data-scrub="sticky" data-fx="apagar" style="height:320vh"><div class="stick dim">
+      <div class="dimf"><img src="${f60.seccio}" alt="${t().secAlt}, 1960">${lits}</div>
+      <div class="txt" style="flex-direction:column;gap:0"><h3 class="stmt">${esc(L(e.frase))}</h3><p class="sup" style="margin-top:16px">${esc(L(e.text))}</p>
+        <p class="dots" aria-hidden="true">${'<i></i>'.repeat(nv)}<br>${t().still}</p></div></div></section>`;
+  }
+};
+const FX = {
+  anunci: (el, p) => { const rs = el.querySelectorAll('.row'), n = rs.length;
+    rs.forEach((r, i) => r.classList.toggle('flip', p > .12 + i * (.6 / n)));
+    el.querySelector('.lcard h3').classList.toggle('flip', p > .78); },
+  apagar: (el, p) => { const ls = el.querySelectorAll('.lit'), k = Math.floor(clamp((p - .06) / .8) * ls.length + .0001); let off = 0;
+    ls.forEach((l, i) => { const o = i < k; l.classList.toggle('off', o); if (o && l.dataset.v === '1') off++; });
+    el.querySelectorAll('.dots i').forEach((d, i, a) => d.classList.toggle('off', i >= a.length - off)); }
+};
+function scrubAll(){
+  const vh = innerHeight;
+  app.querySelectorAll('[data-scrub]').forEach(el => { const r = el.getBoundingClientRect();
+    const p = el.dataset.scrub === 'sticky' ? clamp(-r.top / Math.max(1, r.height - vh)) : clamp((vh - r.top) / (vh * .85));
+    el.style.setProperty('--p', p.toFixed(3)); const fx = FX[el.dataset.fx]; if (fx) fx(el, p); });
+}
+let tick = false;
+addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; scrubAll(); }); } }, {passive:true});
+addEventListener('resize', scrubAll);
+function reveal(){
+  if (!('IntersectionObserver' in window)) { app.querySelectorAll('.reveal').forEach(n => n.classList.add('in')); return; }
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), {threshold:.2});
+  app.querySelectorAll('.reveal').forEach(n => io.observe(n));
+}
+function nextT(nf){
+  const pic = nf.facana ? `<img src="${nf.facana}" alt="${t().facAlt}, ${esc(L(nf.etiqueta))}">` : slot(nf.phFacana);
+  return `<section class="scrub" data-scrub="sticky" style="height:190vh"><div class="stick nx"><div class="nimg">${pic}</div>
+    <div class="txt"><span class="yr">${t().next} · ${esc(L(nf.etiqueta))}</span><h3 class="stmt">${esc(capOf(nf))}</h3>
+    <button class="toggle go" data-go="facana-${nf.id}">${t().enterB} →</button></div></div></section>`;
+}
+function bindStops(){ app.querySelectorAll('.stop').forEach(b => b.onclick = () => go(`${S.vista}-${FASES[+b.dataset.i].id}`)); }
+function assaig(){
+  const f = FASES[S.fase], nf = FASES[S.fase + 1];
+  app.innerHTML = `<article class="essay ${f.fred ? 'cold' : ''}">
+    <section class="ess-open"><span class="yr">${t().why}</span><h2>${esc(capOf(f))}</h2><span class="hint">↓ ${t().scroll}</span></section>
+    ${f.escenes.map(e => SC[e.tipus](e)).join('')}${nf ? nextT(nf) : ''}</article>${timeline()}`;
+  app.querySelectorAll('.cmp input').forEach(i => i.oninput = () => i.parentElement.style.setProperty('--x', i.value + '%'));
+  app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+  bindStops();
 }
 
 function pis(id){
-  const f = FASES[S.fase], i = f.pisos.findIndex(p => p.id === id), p = f.pisos[i], [W,H] = f.mida, [x1,y1,x2,y2] = p.r, w = x2-x1, h = y2-y1;
+  const f = FASES[S.fase], ps = f.pisos.filter(x => x.tipus !== 'botiga'), i = ps.findIndex(p => p.id === id), p = ps[i], [W,H] = f.mida, [x1,y1,x2,y2] = p.r, w = x2-x1, h = y2-y1;
   const pic = p.foto
     ? `<div class="pic"><img src="${esc(p.foto)}" alt="${esc(L(p.escena))}"></div>`
     : `<div class="pic ph" role="img" aria-label="${esc(L(p.escena))}" style="aspect-ratio:${w}/${h};background-image:url(${f.seccio});background-size:${W/w*100}% ${H/h*100}%;background-position:${x1/(W-w)*100}% ${y1/(H-h)*100}%"></div>`;
   const dades = p.fitxa || {};
   const titol = L(p.familia) || L(p.ocupant) || (p.tipus === 'veí' ? t().who : nom(p));
-  const rows = (CAMPS[p.tipus] || []).map(k => { const v = k === 'familia' ? L(p.familia) : L(dades[k]);
+  const rows = (CAMPS[p.camps || p.tipus] || []).map(k => { const v = k === 'familia' ? L(p.familia) : L(dades[k]);
     return `<dt>${t().c[k]}</dt><dd class="${v?'':'buit'}">${v ? esc(v) : '—'}</dd>`; }).join('');
   const hist = p.historia ? (p.historia[S.lang] || p.historia.ca || []) : [];
-  const story = (hist.length || p.record) ? `<div class="story">${hist.length ? `<h3>${t().story}</h3>${hist.map(x => `<p>${esc(x)}</p>`).join('')}` : ''}
-      ${p.record ? `<h3 class="mem">${t().mem}</h3><blockquote>«${esc(L(p.record))}»</blockquote>${p.recordAutor ? `<cite>— ${esc(L(p.recordAutor))}</cite>` : ''}` : ''}</div>` : '<div></div>';
-  const prev = f.pisos[(i-1+f.pisos.length)%f.pisos.length], next = f.pisos[(i+1)%f.pisos.length];
+  const nm = p.senseRecord ? (p.senseRecord[S.lang] || p.senseRecord.ca) : null;
+  const story = (hist.length || p.record || nm) ? `<div class="story">${hist.length ? `<h3>${p.tipus === 'veí' ? t().story : t().storyIt}</h3>${hist.map(x => `<p>${esc(x)}</p>`).join('')}` : ''}
+      ${p.record ? `<h3 class="mem">${t().mem}</h3><blockquote>«${esc(L(p.record))}»</blockquote>${p.recordAutor ? `<cite>— ${esc(L(p.recordAutor))}</cite>` : ''}` : ''}
+      ${nm ? `<h3 class="mem">${t().mem}</h3><div class="nomem"><p class="n0">${esc(nm[0])}</p>${nm.length > 2 ? nm.slice(1,-1).map(x => `<p>${esc(x)}</p>`).join('') + `<p class="nl">${esc(nm[nm.length-1])}</p>` : nm.slice(1).map(x => `<p>${esc(x)}</p>`).join('')}</div>` : ''}</div>` : '<div></div>';
+  const prev = ps[(i-1+ps.length)%ps.length], next = ps[(i+1)%ps.length];
   app.innerHTML = `<section class="pis">
     <button class="back" id="bk">← ${t().back} · ${esc(L(f.etiqueta))}</button>
     <figure>${pic}<figcaption>${esc(L(p.escena))}</figcaption></figure>
@@ -367,21 +1116,32 @@ function render(keepScroll){
   document.documentElement.lang = S.lang;
   document.getElementById('sub').textContent = t().sub;
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === S.lang));
+  const es = FASES[S.fase].tipus === 'assaig' && !S.pis;
+  tg.style.visibility = es ? 'hidden' : '';
   tg.setAttribute('aria-pressed', S.vista === 'seccio' && !S.pis);
   tg.textContent = (S.vista === 'seccio' || S.pis) ? t().fac : t().sec;
-  S.pis ? pis(S.pis) : edifici();
+  S.pis ? pis(S.pis) : es ? assaig() : edifici();
   if (!keepScroll) window.scrollTo(0,0);
+  scrubAll(); reveal();
 }
+document.getElementById('home').onclick = e => { e.preventDefault(); go('facana-1960'); };
 tg.onclick = () => go(`${S.vista === 'seccio' || S.pis ? 'facana' : 'seccio'}-${FASES[S.fase].id}`);
 document.querySelectorAll('.lang button').forEach(b => b.onclick = () => {
   S.lang = b.dataset.l; try { localStorage.setItem('escala-lang', S.lang); } catch(e) {} render(true);
 });
 document.addEventListener('keydown', e => {
-  if (S.pis || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
+  if (S.pis || e.target.closest('input,textarea') || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
   const n = S.fase + (e.key === 'ArrowRight' ? 1 : -1);
   if (n >= 0 && n < FASES.length) go(`${S.vista}-${FASES[n].id}`);
 });
-window.addEventListener('hashchange', () => render());
+const smooth = matchMedia('(prefers-reduced-motion: reduce)');
+window.addEventListener('hashchange', () => {
+  if (smooth.matches) return render();
+  if (document.startViewTransition) return document.startViewTransition(() => render());
+  render(); app.animate([{opacity:0},{opacity:1}], {duration:240, easing:'ease-out'});
+});
+/* precàrrega de les imatges grans perquè la transició no mostri un buit */
+FASES.forEach(f => [f.facana, f.seccio].forEach(src => { if (src) { const i = new Image(); i.src = src; } }));
 render();
 }
 </script>
